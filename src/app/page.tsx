@@ -1,27 +1,24 @@
-// Final data sync: Apple 2024 MacBook Air 13 M3 (8GB/256GB) at 1,390,000 KRW
 "use client";
 
-import React, { useState } from 'react';
-import { ShoppingCart, CheckCircle, XCircle, Star, Sparkles, ArrowRight } from 'lucide-react';
+import React from 'react';
+import { ShoppingCart, CheckCircle, XCircle, Star, Sparkles, ArrowRight, Users } from 'lucide-react';
 import Link from 'next/link';
 import { motion } from 'framer-motion';
-import { getHitStats, incrementHit } from '../lib/counter-store';
+import { incrementHit } from '../lib/counter-store';
 
 import productData from '@/data/product.json';
 import curationData from '@/data/curation.json';
 
+// 가격은 쿠팡 파트너스에서 링크를 만든 날 기준 (API 미승인 상태라 실시간 갱신 불가)
+const priceNote = (date?: string) =>
+  date ? `${date} 기준 쿠팡 판매가 · 현재 가격은 쿠팡에서 확인하세요` : '등록 시점 쿠팡 판매가 · 현재 가격은 쿠팡에서 확인하세요';
+
 export default function Home() {
-  const [loading, setLoading] = useState(false);
-  const [stats, setStats] = useState({ total: 0, today: 0 });
   const product: any = productData;
 
+  // 방문 수는 계속 집계하되 화면에는 표시하지 않음 (낮은 숫자가 신뢰를 떨어뜨림)
   React.useEffect(() => {
-    const fetchStats = async () => {
-      await incrementHit();
-      const s = await getHitStats();
-      setStats(s);
-    };
-    fetchStats();
+    incrementHit().catch(() => {});
   }, []);
 
   // 쿠팡 파트너스 다이렉트 링크 또는 검색 링크 생성
@@ -85,28 +82,6 @@ export default function Home() {
             />
           </div>
         </motion.div>
-
-        {/* Stats Dashboard */}
-        <motion.div 
-          initial={{ opacity: 0, scale: 0.95 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ delay: 0.4 }}
-          className="flex flex-wrap justify-center gap-4 mt-8"
-        >
-          <div className="glass-card px-8 py-4 text-left min-w-[200px] border-blue-500/20">
-            <p className="text-blue-400 text-xs font-bold uppercase tracking-widest mb-1">Total Hits</p>
-            <div className="text-3xl font-black text-white flex items-baseline gap-1">
-              <span>{stats.total.toLocaleString()}</span>
-              <span className="text-xs text-blue-500/50">+</span>
-            </div>
-          </div>
-          <div className="glass-card px-8 py-4 text-left min-w-[200px] border-purple-500/20">
-            <p className="text-purple-400 text-xs font-bold uppercase tracking-widest mb-1">Today's Magic</p>
-            <div className="text-3xl font-black text-white">
-              <span>{stats.today.toLocaleString()}</span>
-            </div>
-          </div>
-        </motion.div>
       </section>
 
       {/* AI Summary Card */}
@@ -119,21 +94,17 @@ export default function Home() {
           <p className="text-gray-300 leading-relaxed text-lg">
             {product.summary}
           </p>
-          <div className="pt-4 flex flex-wrap gap-4 text-sm text-gray-400">
-            <div className="flex items-center gap-1">
-              <Star className="text-yellow-500 fill-yellow-500" size={16} />
-              <span>전문가 평점: 4.9/5.0</span>
+          {product.targetAudience && (
+            <div className="pt-4 flex items-start gap-2 text-sm text-gray-400">
+              <Users className="text-blue-400 flex-shrink-0 mt-0.5" size={16} />
+              <span><span className="text-gray-300 font-medium">이런 분께 맞아요:</span> {product.targetAudience}</span>
             </div>
-            <div className="flex items-center gap-1">
-              <CheckCircle className="text-green-500" size={16} />
-              <span>신뢰도 검증 완료</span>
-            </div>
-          </div>
+          )}
         </div>
 
         <div className="glass-card flex flex-col justify-between items-center text-center py-10">
           <div className="space-y-2">
-            <span className="text-gray-400 text-sm uppercase tracking-widest">최저가 확인</span>
+            <span className="text-gray-400 text-sm uppercase tracking-widest">쿠팡 판매가</span>
             {product.originalPrice && (
               <div className="text-sm text-gray-500 line-through decoration-orange-500/50 decoration-2">{product.originalPrice}원</div>
             )}
@@ -143,7 +114,7 @@ export default function Home() {
               )}
               <div className="text-4xl font-black text-white">{product.price}원</div>
             </div>
-            <span className="text-[10px] text-blue-400/60 font-medium">쿠팡 실시간 최저가 기준</span>
+            <span className="text-[10px] text-blue-400/60 font-medium">{priceNote(product.priceDate)}</span>
           </div>
           <a 
             href={buyLink} 
@@ -210,7 +181,7 @@ export default function Home() {
                 </div>
               ))}
             </div>
-            <div className="hidden md:flex flex-col items-end justify-center opacity-30 select-none group-hover:opacity-50 transition-opacity">
+            <div aria-hidden="true" className="hidden md:flex flex-col items-end justify-center opacity-30 select-none group-hover:opacity-50 transition-opacity">
               <span className="text-8xl font-black italic tracking-tighter">VS</span>
               <span className="text-2xl font-bold mt-2 text-right leading-tight max-w-[200px]">
                 {product.comparison.competitor}
@@ -286,7 +257,7 @@ export default function Home() {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          {(curationData.recommendations || []).map((rec: any, idx: number) => (
+          {(curationData.recommendations || []).slice(0, 6).map((rec: any, idx: number) => (
             <motion.div 
               key={idx}
               whileHover={{ y: -10 }}
@@ -304,12 +275,19 @@ export default function Home() {
                   className="w-full h-full object-cover transition duration-500 group-hover:scale-110"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-6">
-                  <span className="text-white font-bold text-sm tracking-tighter">최저가 보러가기</span>
+                  <span className="text-white font-bold text-sm tracking-tighter">쿠팡에서 보기</span>
                 </div>
               </div>
               <div className="space-y-3 flex-1">
                 <h3 className="text-xl font-bold text-gray-100 group-hover:text-blue-400 transition-colors">
-                  {rec.title}
+                  <a
+                    href={rec.link || rec.afLink || `https://www.coupang.com/np/search?q=${encodeURIComponent(rec.searchKeyword || rec.title)}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="hover:underline"
+                  >
+                    {rec.title}
+                  </a>
                 </h3>
                 <div className="flex items-center justify-between">
                 <div className="flex flex-col">
@@ -327,9 +305,10 @@ export default function Home() {
                     href={rec.link || rec.afLink || `https://www.coupang.com/np/search?q=${encodeURIComponent(rec.searchKeyword || rec.title)}`}
                     target="_blank"
                     rel="noopener noreferrer"
+                    aria-label={`${rec.title} 쿠팡에서 보기`}
                     className="p-3 rounded-full bg-white/5 hover:bg-white/10 text-gray-400 hover:text-white transition"
                   >
-                    <ShoppingCart size={20} />
+                    <ShoppingCart size={20} aria-hidden="true" />
                   </a>
                 </div>
               </div>

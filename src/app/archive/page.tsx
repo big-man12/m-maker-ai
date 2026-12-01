@@ -8,10 +8,13 @@ import curationData from '@/data/curation.json';
 
 export default function ArchivePage() {
   const { mainProduct, recommendations } = curationData;
-  const theme = "AI 엄선 프리미엄 상품";
+  const theme = "추천 상품 모아보기";
 
-  const getCoupangLink = (keyword: string) => 
-    `https://www.coupang.com/np/search?q=${encodeURIComponent(keyword)}`;
+  // 쿠팡 파트너스 수익 링크 우선 (검색 주소는 수수료가 붙지 않으므로 링크가 없을 때만 사용)
+  const getCoupangLink = (item: { link?: string; searchKeyword?: string; title?: string }) =>
+    item.link || `https://www.coupang.com/np/search?q=${encodeURIComponent(item.searchKeyword || item.title || '')}`;
+  const priceDate = (curationData as { priceDate?: string }).priceDate;
+  const priceNote = priceDate ? `${priceDate} 기준 쿠팡 판매가` : '등록 시점 쿠팡 판매가';
 
   return (
     <main className="min-h-screen bg-[#050505] text-gray-100 selection:bg-blue-500/30">
@@ -44,7 +47,7 @@ export default function ArchivePage() {
               {theme}
             </h1>
             <p className="text-gray-500 text-lg max-w-2xl mt-4">
-              AI가 엄선한 고효율 상품들을 한눈에 확인하세요. 최신 트렌드와 수익성을 분석한 최적의 조합입니다.
+              용도와 예산에 맞춰 비교해 볼 만한 상품을 한곳에 모았습니다. 가격은 바뀔 수 있으니 구매 전 쿠팡에서 확인하세요.
             </p>
           </motion.div>
         </header>
@@ -72,10 +75,10 @@ export default function ArchivePage() {
                 MAIN RECOMMENDATION
               </div>
               <h2 className="text-3xl md:text-4xl font-black">{mainProduct.title}</h2>
-              <div className="text-3xl font-bold text-white">{mainProduct.price}</div>
-              <span className="text-xs text-blue-500/50 block mb-6">쿠팡 실시간 최저가 기준</span>
+              <div className="text-3xl font-bold text-white">{mainProduct.price}원</div>
+              <span className="text-xs text-blue-500/50 block mb-6">{priceNote}</span>
               <a 
-                href={getCoupangLink(mainProduct.searchKeyword)}
+                href={getCoupangLink(mainProduct)}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center justify-center gap-3 w-full md:w-auto px-8 py-4 bg-white text-black font-black hover:bg-blue-500 hover:text-white transition-all duration-300 rounded-2xl group"
@@ -96,8 +99,9 @@ export default function ArchivePage() {
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {recommendations.map((rec, idx) => (
-                <Link
-                  href={getCoupangLink(rec.searchKeyword)}
+                <a
+                  key={idx}
+                  href={getCoupangLink(rec)}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="glass-card group overflow-hidden flex flex-col hover:border-blue-500/50 transition-colors"
@@ -118,19 +122,20 @@ export default function ArchivePage() {
                       {rec.title}
                     </h3>
                     <div className="flex items-center justify-between mt-4">
-                      <span className="text-xl font-bold">{rec.price}</span>
+                      <span className="text-xl font-bold">{rec.price}원</span>
                       <div className="p-3 rounded-full bg-white/5 group-hover:bg-blue-500/20 text-gray-400 group-hover:text-blue-400 transition">
                         <ShoppingCart size={18} />
                       </div>
                     </div>
                   </div>
-                </Link>
+                </a>
             ))}
           </div>
         </section>
 
         <footer className="mt-32 text-center text-gray-600 pb-12">
-          <p>© 2026 Money-Maker AI. 모든 추천은 AI 데이터 분석을 기반으로 합니다.</p>
+          <p className="text-xs mb-2">이 페이지는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+          <p>© 2026 Money-Maker AI</p>
         </footer>
       </div>
     </main>

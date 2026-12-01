@@ -46,7 +46,15 @@ export const metadata: Metadata = {
     siteName: "Money Maker AI",
     locale: "ko_KR",
     type: "website",
+    ...(productData.image ? { images: [{ url: productData.image, alt: productData.title }] } : {}),
   },
+  twitter: {
+    card: "summary_large_image",
+    title: productData.title,
+    description: productData.subtitle,
+    ...(productData.image ? { images: [productData.image] } : {}),
+  },
+  alternates: { canonical: "https://m-maker-ai.vercel.app" },
   verification: {
     google: "google4038e323a8c00bca", 
     other: {
@@ -71,12 +79,7 @@ export default function RootLayout({
               "@type": "WebSite",
               "name": "Money Maker AI",
               "url": "https://m-maker-ai.vercel.app",
-              "description": metadata.description,
-              "potentialAction": {
-                "@type": "SearchAction",
-                "target": "https://m-maker-ai.vercel.app/search?q={search_term_string}",
-                "query-input": "required name=search_term_string"
-              }
+              "description": metadata.description
             })
           }}
         />
@@ -86,24 +89,6 @@ export default function RootLayout({
             dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
           />
         )}
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              "@context": "https://schema.org",
-              "@type": "SoftwareApplication",
-              "name": "Social-Maker AI",
-              "applicationCategory": "BusinessApplication",
-              "operatingSystem": "Web",
-              "description": "AI 기반 소셜 미디어 콘텐츠 자동 생성 솔루션",
-              "offers": {
-                "@type": "Offer",
-                "price": "0",
-                "priceCurrency": "KRW"
-              }
-            })
-          }}
-        />
       </head>
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}

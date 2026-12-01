@@ -17,7 +17,8 @@
       "price": "2,290,800",
       "image": "https://images.unsplash.com/photo-1611186871348-b1ce696e52c9?q=80&w=1000",
       "searchKeyword": "맥북 에어 15 M5",
-      "link": "https://link.coupang.com/a/iZlkc7uJpc"
+      "link": "https://link.coupang.com/a/iZlkc7uJpc",
+      "priceDate": "2026-11-26"
     },
     {
       "title": "Apple 맥북 프로 14 M5 (스페이스 블랙)",
@@ -26,7 +27,8 @@
       "price": "3,062,990",
       "image": "https://images.unsplash.com/photo-1515343480029-43cdfe6b6aae?q=80&w=1000",
       "searchKeyword": "맥북 프로 14 M5",
-      "link": "https://link.coupang.com/a/iZlmdlTeNw"
+      "link": "https://link.coupang.com/a/iZlmdlTeNw",
+      "priceDate": "2026-11-26"
     },
     {
       "title": "Apple 맥북 네오 A18 Pro (실버)",
@@ -35,7 +37,89 @@
       "price": "1,082,900",
       "image": "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?q=80&w=1000",
       "searchKeyword": "맥북 네오",
-      "link": "https://link.coupang.com/a/iZln5ZTiNg"
+      "link": "https://link.coupang.com/a/iZln5ZTiNg",
+      "priceDate": "2026-11-26"
+    },
+    {
+      "title": "벨킨 4in1 USB-C 멀티 허브 10Gbps (AVC018)",
+      "originalPrice": "65,900",
+      "discountRate": "16%",
+      "price": "54,900",
+      "image": "https://thumbnail12.coupangcdn.com/thumbnails/remote/492x492ex/image/retail/images/2023/06/14/15/6/1cbcbfe5-9344-44ed-ad46-ef99f378a768.jpg",
+      "searchKeyword": "벨킨 AVC018",
+      "link": "https://link.coupang.com/a/i8k5qk441Q",
+      "priceDate": "2026-12-02"
+    },
+    {
+      "title": "앤커 나노2 65W C타입 초고속 미니 충전기",
+      "originalPrice": "49,900",
+      "discountRate": "20%",
+      "price": "39,900",
+      "image": "https://thumbnail13.coupangcdn.com/thumbnails/remote/492x492ex/image/vendor_inventory/image_audit/prod/692e4bfd-bcfc-485c-a56a-0185191abe2d_fixing_v2.png",
+      "searchKeyword": "앤커 나노2 65W",
+      "link": "https://link.coupang.com/a/i8lk3XppLw",
+      "priceDate": "2026-12-02"
+    },
+    {
+      "title": "로지텍 MX 애니웨어 3S 무선 마우스 (그래파이트)",
+      "originalPrice": "89,490",
+      "discountRate": "11%",
+      "price": "79,450",
+      "image": "https://thumbnail9.coupangcdn.com/thumbnails/remote/492x492ex/image/vendor_inventory/fcc4/07a90f76e489da06a2a4d4f2096d2167fa74e464157636f6fb099fa83c29.jpg",
+      "searchKeyword": "로지텍 MX 애니웨어 3S",
+      "link": "https://link.coupang.com/a/i8lgewSyYe",
+      "priceDate": "2026-12-02"
+    },
+    {
+      "title": "이코노미쿠스 거치대 겸용 노트북 파우치 (네이비)",
+      "originalPrice": "50,000",
+      "discountRate": "39%",
+      "price": "30,460",
+      "image": "https://t5c.coupangcdn.com/thumbnails/remote/492x492ex/image/vendor_inventory/50ec/55ae1f900ec6a822da608268b55b401f52f328f4d20af47eff5bfdb9476e.png",
+      "searchKeyword": "이코노미쿠스 노트북 파우치",
+      "link": "https://link.coupang.com/a/i8lbO3hzBA",
+      "priceDate": "2026-12-02"
+    },
+    {
+      "title": "세미 360도 회전 접이식 노트북 거치대 (실버)",
+      "originalPrice": "28,900",
+      "discountRate": "51%",
+      "price": "13,980",
+      "image": "https://thumbnail11.coupangcdn.com/thumbnails/remote/492x492ex/image/vendor_inventory/f6a1/b13648ae3178fcfd20d245537d6e76b704211fd60cbc642b1e3a5d3b38a2.jpg",
+      "searchKeyword": "세미 360도 회전 노트북 거치대",
+      "link": "https://link.coupang.com/a/i8le0lhJqC",
+      "priceDate": "2026-12-02"
+    },
+    {
+      "title": "LG전자 2026 그램 AI 16 (코어 Ultra5, 16GB, 512GB, 스노우 화이트)",
+      "originalPrice": "",
+      "discountRate": "",
+      "price": "2,450,000",
+      "image": "https://t2c.coupangcdn.com/thumbnails/remote/492x492ex/image/retail/images/382934972989142-ab9bb35c-e3dd-4a54-827b-07320e95e0a1.jpg",
+      "searchKeyword": "LG 그램 16 16ZB90S-GA5PK",
+      "link": "https://link.coupang.com/a/i8lhpwCYQS",
+      "priceDate": "2026-12-02"
+    },
+    {
+      "title": "삼성전자 갤럭시북5 프로 16 (인텔 울트라5, 16GB, 512GB, 그레이)",
+      "originalPrice": "2,832,000",
+      "discountRate": "11%",
+      "price": "2,499,000",
+      "image": "https://t4a.coupangcdn.com/thumbnails/remote/492x492ex/image/vendor_inventory/adcd/0d14a0541c8978c95bb4e024d4121ea3c8c973d3e9651a71dc86811a6c05.jpg",
+      "searchKeyword": "갤럭시북5 프로 NT960XHA-K51A",
+      "link": "https://link.coupang.com/a/i8liD7uXbo",
+      "priceDate": "2026-12-02"
+    },
+    {
+      "title": "레노버 2026 아이디어패드 슬림 5 14 (라이젠 AI 400, 16GB, 512GB)",
+      "originalPrice": "1,749,000",
+      "discountRate": "7%",
+      "price": "1,619,000",
+      "image": "https://thumbnail13.coupangcdn.com/thumbnails/remote/492x492ex/image/retail/images/146471306846906-f6b68a46-8ba7-4a8e-816e-d567e9654cb8.jpg",
+      "searchKeyword": "아이디어패드 슬림 5 14AGP11",
+      "link": "https://link.coupang.com/a/i8ljXg28pE",
+      "priceDate": "2026-12-02"
     }
-  ]
+  ],
+  "priceDate": "2026-11-26"
 }
