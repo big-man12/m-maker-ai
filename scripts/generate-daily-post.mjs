@@ -9,146 +9,16 @@ const productFilePath = path.join(__dirname, '../src/data/product.json');
 const curationFilePath = path.join(__dirname, '../src/data/curation.json');
 const promoFilePath = path.join(__dirname, '../promo_content.txt');
 
-// 쿠팡 파트너스 수익 링크 상품 목록
+// 쿠팡 파트너스 수익 링크 상품 목록 (src/data/products.json)
 // - 링크는 Ego Lite에 로그인된 쿠팡 파트너스 화면(상품 링크 > 링크 생성)에서 만든 것입니다.
 //   (파트너스 Open API 미승인 상태라 자동 조회 불가. 쿠팡 자동 검색 차단 때문에 소량·저속으로 생성)
 // - 가격은 링크를 만든 날(priceDate) 기준입니다. 화면에 "OOOO-OO-OO 기준 쿠팡 판매가"로 표시됩니다.
 // - type: "laptop" 은 메인 리뷰 후보, "accessory" 는 함께 쓰면 좋은 상품으로만 노출됩니다.
 const PRICE_DATE = "2026-11-26"; // priceDate 가 없는 상품의 기본값
 
-const AFFILIATE_PRODUCTS = [
-  // ── 노트북 (2026-11-26 생성) ──
-  {
-    type: "laptop",
-    title: "Apple 맥북 에어 13 M5 (미드나이트)",
-    originalPrice: "2,190,000",
-    discountRate: "10%",
-    price: "1,965,510",
-    searchKeyword: "맥북 에어 13 M5",
-    link: "https://link.coupang.com/a/iZlePygiDQ",
-    image: "https://images.unsplash.com/photo-1541807084-5c52b6b3adef?q=80&w=1000"
-  },
-  {
-    type: "laptop",
-    title: "Apple 맥북 에어 15 M5 (실버)",
-    originalPrice: "2,490,000",
-    discountRate: "8%",
-    price: "2,290,800",
-    searchKeyword: "맥북 에어 15 M5",
-    link: "https://link.coupang.com/a/iZlkc7uJpc",
-    image: "https://images.unsplash.com/photo-1611186871348-b1ce696e52c9?q=80&w=1000"
-  },
-  {
-    type: "laptop",
-    title: "Apple 맥북 프로 14 M5 (스페이스 블랙)",
-    originalPrice: "",
-    discountRate: "",
-    price: "3,062,990",
-    searchKeyword: "맥북 프로 14 M5",
-    link: "https://link.coupang.com/a/iZlmdlTeNw",
-    image: "https://images.unsplash.com/photo-1515343480029-43cdfe6b6aae?q=80&w=1000"
-  },
-  {
-    type: "laptop",
-    title: "Apple 맥북 네오 A18 Pro (실버)",
-    originalPrice: "1,190,000",
-    discountRate: "9%",
-    price: "1,082,900",
-    searchKeyword: "맥북 네오",
-    link: "https://link.coupang.com/a/iZln5ZTiNg",
-    image: "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?q=80&w=1000"
-  },
-  // ── 노트북 (2026-12-02 생성) ──
-  {
-    type: "laptop",
-    priceDate: "2026-12-02",
-    title: "LG전자 2026 그램 AI 16 (코어 Ultra5, 16GB, 512GB, 스노우 화이트)",
-    originalPrice: "",
-    discountRate: "",
-    price: "2,450,000",
-    searchKeyword: "LG 그램 16 16ZB90S-GA5PK",
-    link: "https://link.coupang.com/a/i8lhpwCYQS",
-    image: "https://t2c.coupangcdn.com/thumbnails/remote/492x492ex/image/retail/images/382934972989142-ab9bb35c-e3dd-4a54-827b-07320e95e0a1.jpg"
-  },
-  {
-    type: "laptop",
-    priceDate: "2026-12-02",
-    title: "삼성전자 갤럭시북5 프로 16 (인텔 울트라5, 16GB, 512GB, 그레이)",
-    originalPrice: "2,832,000",
-    discountRate: "11%",
-    price: "2,499,000",
-    searchKeyword: "갤럭시북5 프로 NT960XHA-K51A",
-    link: "https://link.coupang.com/a/i8liD7uXbo",
-    image: "https://t4a.coupangcdn.com/thumbnails/remote/492x492ex/image/vendor_inventory/adcd/0d14a0541c8978c95bb4e024d4121ea3c8c973d3e9651a71dc86811a6c05.jpg"
-  },
-  {
-    type: "laptop",
-    priceDate: "2026-12-02",
-    title: "레노버 2026 아이디어패드 슬림 5 14 (라이젠 AI 400, 16GB, 512GB)",
-    originalPrice: "1,749,000",
-    discountRate: "7%",
-    price: "1,619,000",
-    searchKeyword: "아이디어패드 슬림 5 14AGP11",
-    link: "https://link.coupang.com/a/i8ljXg28pE",
-    image: "https://thumbnail13.coupangcdn.com/thumbnails/remote/492x492ex/image/retail/images/146471306846906-f6b68a46-8ba7-4a8e-816e-d567e9654cb8.jpg"
-  },
-  // ── 액세서리 (2026-12-02 생성) ──
-  {
-    type: "accessory",
-    priceDate: "2026-12-02",
-    title: "벨킨 4in1 USB-C 멀티 허브 10Gbps (AVC018)",
-    originalPrice: "65,900",
-    discountRate: "16%",
-    price: "54,900",
-    searchKeyword: "벨킨 AVC018",
-    link: "https://link.coupang.com/a/i8k5qk441Q",
-    image: "https://thumbnail12.coupangcdn.com/thumbnails/remote/492x492ex/image/retail/images/2023/06/14/15/6/1cbcbfe5-9344-44ed-ad46-ef99f378a768.jpg"
-  },
-  {
-    type: "accessory",
-    priceDate: "2026-12-02",
-    title: "앤커 나노2 65W C타입 초고속 미니 충전기",
-    originalPrice: "49,900",
-    discountRate: "20%",
-    price: "39,900",
-    searchKeyword: "앤커 나노2 65W",
-    link: "https://link.coupang.com/a/i8lk3XppLw",
-    image: "https://thumbnail13.coupangcdn.com/thumbnails/remote/492x492ex/image/vendor_inventory/image_audit/prod/692e4bfd-bcfc-485c-a56a-0185191abe2d_fixing_v2.png"
-  },
-  {
-    type: "accessory",
-    priceDate: "2026-12-02",
-    title: "로지텍 MX 애니웨어 3S 무선 마우스 (그래파이트)",
-    originalPrice: "89,490",
-    discountRate: "11%",
-    price: "79,450",
-    searchKeyword: "로지텍 MX 애니웨어 3S",
-    link: "https://link.coupang.com/a/i8lgewSyYe",
-    image: "https://thumbnail9.coupangcdn.com/thumbnails/remote/492x492ex/image/vendor_inventory/fcc4/07a90f76e489da06a2a4d4f2096d2167fa74e464157636f6fb099fa83c29.jpg"
-  },
-  {
-    type: "accessory",
-    priceDate: "2026-12-02",
-    title: "이코노미쿠스 거치대 겸용 노트북 파우치 (네이비)",
-    originalPrice: "50,000",
-    discountRate: "39%",
-    price: "30,460",
-    searchKeyword: "이코노미쿠스 노트북 파우치",
-    link: "https://link.coupang.com/a/i8lbO3hzBA",
-    image: "https://t5c.coupangcdn.com/thumbnails/remote/492x492ex/image/vendor_inventory/50ec/55ae1f900ec6a822da608268b55b401f52f328f4d20af47eff5bfdb9476e.png"
-  },
-  {
-    type: "accessory",
-    priceDate: "2026-12-02",
-    title: "세미 360도 회전 접이식 노트북 거치대 (실버)",
-    originalPrice: "28,900",
-    discountRate: "51%",
-    price: "13,980",
-    searchKeyword: "세미 360도 회전 노트북 거치대",
-    link: "https://link.coupang.com/a/i8le0lhJqC",
-    image: "https://thumbnail11.coupangcdn.com/thumbnails/remote/492x492ex/image/vendor_inventory/f6a1/b13648ae3178fcfd20d245537d6e76b704211fd60cbc642b1e3a5d3b38a2.jpg"
-  }
-];
+// 상품 목록은 src/data/products.json 한 곳에서 관리합니다 (상품별 페이지 /p/[slug] 와 공유).
+const productsFilePath = path.join(__dirname, "../src/data/products.json");
+const AFFILIATE_PRODUCTS = JSON.parse(fs.readFileSync(productsFilePath, "utf8"));
 
 const DEFAULT_IMAGE = "https://images.unsplash.com/photo-1517336714731-489689fd1ca8?q=80&w=1000";
 const DISCLOSURE = "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.";
@@ -260,6 +130,7 @@ ${accessories.map((p) => `        - ${p.title} (${p.price}원)`).join('\n')}
         image: main.image || DEFAULT_IMAGE,
         searchKeyword: main.searchKeyword,
         link: main.link,
+        slug: main.slug,
         priceDate: main.priceDate || PRICE_DATE
       };
       product.title = main.title;
@@ -272,6 +143,7 @@ ${accessories.map((p) => `        - ${p.title} (${p.price}원)`).join('\n')}
         image: p.image || DEFAULT_IMAGE,
         searchKeyword: p.searchKeyword,
         link: p.link,
+        slug: p.slug,
         priceDate: p.priceDate || PRICE_DATE
       }));
 
@@ -394,4 +266,7 @@ ${DISCLOSURE}
   }
 }
 
-generateDailyPost();
+// 직접 실행할 때만 생성 (import 시에는 실행하지 않음)
+if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.argv[1])) {
+  generateDailyPost();
+}

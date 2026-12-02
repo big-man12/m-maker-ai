@@ -2,12 +2,14 @@
 
 import React from 'react';
 import { motion } from 'framer-motion';
-import { ArrowLeft, ExternalLink, ShoppingCart } from 'lucide-react';
+import { ArrowLeft, ArrowRight, ExternalLink } from 'lucide-react';
 import Link from 'next/link';
 import curationData from '@/data/curation.json';
+import { products, findSlug } from '@/lib/products';
 
 export default function ArchivePage() {
-  const { mainProduct, recommendations } = curationData;
+  const { mainProduct } = curationData;
+  const mainSlug = findSlug(mainProduct);
   const theme = "추천 상품 모아보기";
 
   // 쿠팡 파트너스 수익 링크 우선 (검색 주소는 수수료가 붙지 않으므로 링크가 없을 때만 사용)
@@ -80,58 +82,60 @@ export default function ArchivePage() {
               <a 
                 href={getCoupangLink(mainProduct)}
                 target="_blank"
-                rel="noopener noreferrer"
+                rel="sponsored noopener noreferrer"
                 className="inline-flex items-center justify-center gap-3 w-full md:w-auto px-8 py-4 bg-white text-black font-black hover:bg-blue-500 hover:text-white transition-all duration-300 rounded-2xl group"
               >
-                상세보기 및 구매하기
+                쿠팡에서 보기
                 <ExternalLink size={18} className="group-hover:translate-x-1 transition-transform" />
               </a>
+              {mainSlug && (
+                <Link href={`/p/${mainSlug}`} className="block text-sm text-blue-400 hover:underline">
+                  이 상품 정리 자세히 보기
+                </Link>
+              )}
             </div>
           </motion.div>
         </section>
 
-        {/* Recommendations Grid */}
-        <section className="space-y-10">
-          <div className="flex items-center gap-4">
-            <h2 className="text-2xl font-bold">연관 추천 목록</h2>
-            <div className="h-[1px] flex-1 bg-white/10" />
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {recommendations.map((rec, idx) => (
-                <a
-                  key={idx}
-                  href={getCoupangLink(rec)}
-                  target="_blank"
-                  rel="noopener noreferrer"
+        {/* 전체 상품 (상품별 상세 페이지로 연결) */}
+        {([['laptop', '노트북'], ['accessory', '노트북 액세서리']] as const).map(([type, label]) => (
+          <section key={type} className="space-y-10 mb-20">
+            <div className="flex items-center gap-4">
+              <h2 className="text-2xl font-bold">{label}</h2>
+              <div className="h-[1px] flex-1 bg-white/10" />
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8">
+              {products.filter((p) => p.type === type).map((p) => (
+                <Link
+                  key={p.slug}
+                  href={`/p/${p.slug}`}
                   className="glass-card group overflow-hidden flex flex-col hover:border-blue-500/50 transition-colors"
                 >
-                  <div className="aspect-[4/3] overflow-hidden">
-                    <img 
-                      src={rec.image} 
-                      alt={rec.title}
-                      onError={(e) => {
-                        const target = e.target as HTMLImageElement;
-                        target.src = "https://images.unsplash.com/photo-1546938362-ec72f9be7626?q=80&w=1000";
-                      }}
-                      className="w-full h-full object-cover transition duration-500 group-hover:scale-110"
+                  <div className="aspect-[4/3] overflow-hidden bg-white rounded-xl">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={p.image}
+                      alt={p.title}
+                      referrerPolicy="no-referrer"
+                      loading="lazy"
+                      className="w-full h-full object-contain p-4 transition duration-500 group-hover:scale-105"
                     />
                   </div>
-                  <div className="p-6 space-y-4 flex-1 flex flex-col justify-between">
-                    <h3 className="text-lg font-bold group-hover:text-blue-400 transition-colors uppercase tracking-tight">
-                      {rec.title}
-                    </h3>
-                    <div className="flex items-center justify-between mt-4">
-                      <span className="text-xl font-bold">{rec.price}원</span>
-                      <div className="p-3 rounded-full bg-white/5 group-hover:bg-blue-500/20 text-gray-400 group-hover:text-blue-400 transition">
-                        <ShoppingCart size={18} />
-                      </div>
+                  <div className="p-6 space-y-3 flex-1 flex flex-col justify-between">
+                    <h3 className="text-lg font-bold group-hover:text-blue-400 transition-colors tracking-tight">{p.title}</h3>
+                    <p className="text-sm text-gray-400 line-clamp-2">{p.summary}</p>
+                    <div className="flex items-center justify-between mt-2">
+                      <span className="text-xl font-bold">{p.price}원</span>
+                      <span className="text-sm text-blue-400 inline-flex items-center gap-1">
+                        자세히 보기 <ArrowRight size={14} aria-hidden="true" />
+                      </span>
                     </div>
                   </div>
-                </a>
-            ))}
-          </div>
-        </section>
+                </Link>
+              ))}
+            </div>
+          </section>
+        ))}
 
         <footer className="mt-32 text-center text-gray-600 pb-12">
           <p className="text-xs mb-2">이 페이지는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>

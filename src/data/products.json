@@ -1,0 +1,255 @@
+[
+  {
+    "slug": "macbook-air-13-m5",
+    "type": "laptop",
+    "title": "Apple 맥북 에어 13 M5 (미드나이트)",
+    "originalPrice": "2,190,000",
+    "discountRate": "10%",
+    "price": "1,965,510",
+    "searchKeyword": "맥북 에어 13 M5",
+    "link": "https://link.coupang.com/a/iZlePygiDQ",
+    "image": "https://images.unsplash.com/photo-1541807084-5c52b6b3adef?q=80&w=1000",
+    "summary": "가볍게 들고 다니며 문서, 웹, 사진 정리 같은 일상 작업을 하기 좋은 13인치 맥북입니다. 팬이 없는 구조라 작업 중에도 조용합니다.",
+    "goodFor": [
+      "대학생, 직장인의 휴대용 메인 노트북",
+      "카페나 도서관에서 오래 쓰는 문서·웹 작업",
+      "아이폰·아이패드를 이미 쓰는 사람"
+    ],
+    "checkPoints": [
+      "영상 편집처럼 오래 무거운 작업을 하면 팬이 있는 프로 모델보다 성능 유지가 불리할 수 있습니다",
+      "메모리와 저장공간은 구매 후 늘릴 수 없으니 옵션을 먼저 확인하세요",
+      "윈도 전용 프로그램(일부 공공기관·회계 프로그램)을 써야 하는지 확인하세요"
+    ]
+  },
+  {
+    "slug": "macbook-air-15-m5",
+    "type": "laptop",
+    "title": "Apple 맥북 에어 15 M5 (실버)",
+    "originalPrice": "2,490,000",
+    "discountRate": "8%",
+    "price": "2,290,800",
+    "searchKeyword": "맥북 에어 15 M5",
+    "link": "https://link.coupang.com/a/iZlkc7uJpc",
+    "image": "https://images.unsplash.com/photo-1611186871348-b1ce696e52c9?q=80&w=1000",
+    "summary": "에어의 가벼움은 유지하면서 화면을 15인치로 키운 모델입니다. 화면을 나눠 쓰는 작업이 많은데 프로까지는 필요 없는 사람에게 맞습니다.",
+    "goodFor": [
+      "엑셀, 문서를 두 창으로 띄워 놓고 일하는 사람",
+      "집과 사무실을 오가며 큰 화면이 필요한 사람",
+      "13인치 화면이 작게 느껴졌던 사람"
+    ],
+    "checkPoints": [
+      "13인치보다 무게와 부피가 늘어나 매일 들고 다니기엔 차이가 느껴질 수 있습니다",
+      "팬이 없는 구조라 장시간 고부하 작업은 프로 모델이 유리합니다",
+      "메모리와 저장공간 옵션을 구매 전에 확인하세요"
+    ]
+  },
+  {
+    "slug": "macbook-pro-14-m5",
+    "type": "laptop",
+    "title": "Apple 맥북 프로 14 M5 (스페이스 블랙)",
+    "originalPrice": "",
+    "discountRate": "",
+    "price": "3,062,990",
+    "searchKeyword": "맥북 프로 14 M5",
+    "link": "https://link.coupang.com/a/iZlmdlTeNw",
+    "image": "https://images.unsplash.com/photo-1515343480029-43cdfe6b6aae?q=80&w=1000",
+    "summary": "냉각 팬과 더 많은 단자를 갖춘 맥북 프로 14인치입니다. 영상 편집, 개발처럼 오래 무거운 작업을 하는 사람에게 맞습니다.",
+    "goodFor": [
+      "영상·사진 편집을 자주 하는 크리에이터",
+      "개발 작업으로 여러 프로그램을 동시에 띄우는 사람",
+      "외부 모니터와 주변기기를 많이 연결하는 사람"
+    ],
+    "checkPoints": [
+      "문서·웹 위주라면 에어로도 충분해 가격 대비 이득이 적을 수 있습니다",
+      "에어보다 무겁습니다",
+      "같은 이름이라도 칩·메모리 옵션에 따라 가격 차이가 크니 상세 옵션을 확인하세요"
+    ]
+  },
+  {
+    "slug": "macbook-neo",
+    "type": "laptop",
+    "title": "Apple 맥북 네오 A18 Pro (실버)",
+    "originalPrice": "1,190,000",
+    "discountRate": "9%",
+    "price": "1,082,900",
+    "searchKeyword": "맥북 네오",
+    "link": "https://link.coupang.com/a/iZln5ZTiNg",
+    "image": "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?q=80&w=1000",
+    "summary": "이 사이트에 소개한 맥북 중 가장 낮은 가격대의 모델입니다. 맥OS를 처음 써 보거나 가벼운 용도로 쓰려는 사람에게 맞습니다.",
+    "goodFor": [
+      "맥을 처음 써 보는 입문자",
+      "인터넷 강의, 문서 작업 위주의 학생",
+      "두 번째 노트북이 필요한 사람"
+    ],
+    "checkPoints": [
+      "상위 맥북 에어와 비교해 화면, 단자, 메모리 구성이 다를 수 있으니 상세 사양을 확인하세요",
+      "영상 편집 등 무거운 작업이 목적이라면 상위 모델을 고려하세요"
+    ]
+  },
+  {
+    "slug": "lg-gram-ai-16",
+    "type": "laptop",
+    "priceDate": "2026-12-02",
+    "title": "LG전자 2026 그램 AI 16 (코어 Ultra5, 16GB, 512GB, 스노우 화이트)",
+    "originalPrice": "",
+    "discountRate": "",
+    "price": "2,450,000",
+    "searchKeyword": "LG 그램 16 16ZB90S-GA5PK",
+    "link": "https://link.coupang.com/a/i8lhpwCYQS",
+    "image": "https://t2c.coupangcdn.com/thumbnails/remote/492x492ex/image/retail/images/382934972989142-ab9bb35c-e3dd-4a54-827b-07320e95e0a1.jpg",
+    "summary": "16인치 큰 화면에 비해 가벼운 무게로 알려진 LG 그램 시리즈의 2026년 모델입니다. 윈도 노트북을 들고 다니며 쓰려는 사람에게 맞습니다.",
+    "goodFor": [
+      "윈도 전용 프로그램을 써야 하는 직장인·학생",
+      "큰 화면이 필요하지만 무게는 줄이고 싶은 사람",
+      "삼성·LG 국내 서비스센터를 선호하는 사람"
+    ],
+    "checkPoints": [
+      "가벼운 설계라 고사양 게임이나 무거운 그래픽 작업용은 아닙니다",
+      "같은 모델명이라도 CPU·색상·용량 옵션이 여러 개이니 상품명을 확인하세요"
+    ]
+  },
+  {
+    "slug": "galaxy-book5-pro-16",
+    "type": "laptop",
+    "priceDate": "2026-12-02",
+    "title": "삼성전자 갤럭시북5 프로 16 (인텔 울트라5, 16GB, 512GB, 그레이)",
+    "originalPrice": "2,832,000",
+    "discountRate": "11%",
+    "price": "2,499,000",
+    "searchKeyword": "갤럭시북5 프로 NT960XHA-K51A",
+    "link": "https://link.coupang.com/a/i8liD7uXbo",
+    "image": "https://t4a.coupangcdn.com/thumbnails/remote/492x492ex/image/vendor_inventory/adcd/0d14a0541c8978c95bb4e024d4121ea3c8c973d3e9651a71dc86811a6c05.jpg",
+    "summary": "삼성 갤럭시북5 프로 16인치 모델입니다. 갤럭시 스마트폰·태블릿과 연동해 쓰려는 사람에게 맞습니다.",
+    "goodFor": [
+      "갤럭시 스마트폰을 쓰는 사람",
+      "윈도 노트북에서 큰 화면으로 문서·영상을 보는 사람",
+      "국내 서비스센터 접근성을 중요하게 보는 사람"
+    ],
+    "checkPoints": [
+      "16인치라 휴대성은 14인치 모델보다 떨어집니다",
+      "고사양 게임용 그래픽 카드는 없는 구성이니 게임 목적이라면 다른 모델을 보세요"
+    ]
+  },
+  {
+    "slug": "lenovo-ideapad-slim5-14",
+    "type": "laptop",
+    "priceDate": "2026-12-02",
+    "title": "레노버 2026 아이디어패드 슬림 5 14 (라이젠 AI 400, 16GB, 512GB)",
+    "originalPrice": "1,749,000",
+    "discountRate": "7%",
+    "price": "1,619,000",
+    "searchKeyword": "아이디어패드 슬림 5 14AGP11",
+    "link": "https://link.coupang.com/a/i8ljXg28pE",
+    "image": "https://thumbnail13.coupangcdn.com/thumbnails/remote/492x492ex/image/retail/images/146471306846906-f6b68a46-8ba7-4a8e-816e-d567e9654cb8.jpg",
+    "summary": "이 사이트의 윈도 노트북 중 가장 낮은 가격대인 레노버 14인치 모델입니다. 가격을 먼저 따지는 사람에게 맞습니다.",
+    "goodFor": [
+      "예산 100만 원대에서 윈도 노트북을 찾는 학생",
+      "문서, 인터넷 강의, 웹 위주로 쓰는 사람",
+      "14인치로 들고 다니기 편한 크기를 원하는 사람"
+    ],
+    "checkPoints": [
+      "국내 서비스센터 수가 삼성·LG보다 적을 수 있으니 가까운 센터를 확인하세요",
+      "CPU와 메모리 옵션이 판매처마다 다를 수 있으니 상품명을 확인하세요"
+    ]
+  },
+  {
+    "slug": "belkin-4in1-usb-c-hub",
+    "type": "accessory",
+    "priceDate": "2026-12-02",
+    "title": "벨킨 4in1 USB-C 멀티 허브 10Gbps (AVC018)",
+    "originalPrice": "65,900",
+    "discountRate": "16%",
+    "price": "54,900",
+    "searchKeyword": "벨킨 AVC018",
+    "link": "https://link.coupang.com/a/i8k5qk441Q",
+    "image": "https://thumbnail12.coupangcdn.com/thumbnails/remote/492x492ex/image/retail/images/2023/06/14/15/6/1cbcbfe5-9344-44ed-ad46-ef99f378a768.jpg",
+    "summary": "USB-C 단자 하나를 여러 단자로 늘려 주는 벨킨 4in1 허브입니다. 단자가 적은 맥북 에어나 얇은 노트북에 같이 쓰기 좋습니다.",
+    "goodFor": [
+      "USB-A 마우스, 외장 저장장치를 같이 쓰는 사람",
+      "단자가 2개뿐인 얇은 노트북 사용자"
+    ],
+    "checkPoints": [
+      "허브에 어떤 단자가 있는지(HDMI 포함 여부 등) 상품 상세에서 확인하세요"
+    ]
+  },
+  {
+    "slug": "anker-nano2-65w-charger",
+    "type": "accessory",
+    "priceDate": "2026-12-02",
+    "title": "앤커 나노2 65W C타입 초고속 미니 충전기",
+    "originalPrice": "49,900",
+    "discountRate": "20%",
+    "price": "39,900",
+    "searchKeyword": "앤커 나노2 65W",
+    "link": "https://link.coupang.com/a/i8lk3XppLw",
+    "image": "https://thumbnail13.coupangcdn.com/thumbnails/remote/492x492ex/image/vendor_inventory/image_audit/prod/692e4bfd-bcfc-485c-a56a-0185191abe2d_fixing_v2.png",
+    "summary": "65W 출력의 앤커 C타입 소형 충전기입니다. 노트북 기본 충전기 대신 가볍게 들고 다니기 좋습니다.",
+    "goodFor": [
+      "노트북과 스마트폰을 충전기 하나로 충전하려는 사람",
+      "출장, 여행이 잦은 사람"
+    ],
+    "checkPoints": [
+      "사용하는 노트북이 USB-C 충전을 지원하는지, 필요한 출력이 65W 이하인지 확인하세요"
+    ]
+  },
+  {
+    "slug": "logitech-mx-anywhere-3s",
+    "type": "accessory",
+    "priceDate": "2026-12-02",
+    "title": "로지텍 MX 애니웨어 3S 무선 마우스 (그래파이트)",
+    "originalPrice": "89,490",
+    "discountRate": "11%",
+    "price": "79,450",
+    "searchKeyword": "로지텍 MX 애니웨어 3S",
+    "link": "https://link.coupang.com/a/i8lgewSyYe",
+    "image": "https://thumbnail9.coupangcdn.com/thumbnails/remote/492x492ex/image/vendor_inventory/fcc4/07a90f76e489da06a2a4d4f2096d2167fa74e464157636f6fb099fa83c29.jpg",
+    "summary": "작은 크기로 들고 다니기 좋은 로지텍 MX 시리즈 무선 마우스입니다.",
+    "goodFor": [
+      "노트북과 함께 휴대용 마우스를 찾는 사람",
+      "트랙패드보다 마우스가 편한 사람"
+    ],
+    "checkPoints": [
+      "손이 큰 편이라면 크기가 작게 느껴질 수 있습니다"
+    ]
+  },
+  {
+    "slug": "economicus-laptop-pouch",
+    "type": "accessory",
+    "priceDate": "2026-12-02",
+    "title": "이코노미쿠스 거치대 겸용 노트북 파우치 (네이비)",
+    "originalPrice": "50,000",
+    "discountRate": "39%",
+    "price": "30,460",
+    "searchKeyword": "이코노미쿠스 노트북 파우치",
+    "link": "https://link.coupang.com/a/i8lbO3hzBA",
+    "image": "https://t5c.coupangcdn.com/thumbnails/remote/492x492ex/image/vendor_inventory/50ec/55ae1f900ec6a822da608268b55b401f52f328f4d20af47eff5bfdb9476e.png",
+    "summary": "노트북 파우치와 거치대를 겸하는 이코노미쿠스 제품입니다.",
+    "goodFor": [
+      "가방 안에서 노트북을 보호하고 싶은 사람",
+      "카페에서 간단히 화면 각도를 높이고 싶은 사람"
+    ],
+    "checkPoints": [
+      "노트북 크기(13·14·15·16인치)에 맞는 사이즈를 골라야 합니다"
+    ]
+  },
+  {
+    "slug": "semi-360-laptop-stand",
+    "type": "accessory",
+    "priceDate": "2026-12-02",
+    "title": "세미 360도 회전 접이식 노트북 거치대 (실버)",
+    "originalPrice": "28,900",
+    "discountRate": "51%",
+    "price": "13,980",
+    "searchKeyword": "세미 360도 회전 노트북 거치대",
+    "link": "https://link.coupang.com/a/i8le0lhJqC",
+    "image": "https://thumbnail11.coupangcdn.com/thumbnails/remote/492x492ex/image/vendor_inventory/f6a1/b13648ae3178fcfd20d245537d6e76b704211fd60cbc642b1e3a5d3b38a2.jpg",
+    "summary": "360도 회전과 접이식 구조의 노트북 거치대입니다. 화면 높이를 올려 목과 어깨 부담을 줄이는 데 도움이 됩니다.",
+    "goodFor": [
+      "책상에서 노트북을 오래 쓰는 사람",
+      "외장 키보드·마우스와 함께 쓰는 사람"
+    ],
+    "checkPoints": [
+      "거치대를 쓰면 키보드가 높아지므로 외장 키보드를 함께 쓰는 것이 편합니다"
+    ]
+  }
+]

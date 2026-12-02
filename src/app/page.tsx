@@ -8,6 +8,7 @@ import { incrementHit } from '../lib/counter-store';
 
 import productData from '@/data/product.json';
 import curationData from '@/data/curation.json';
+import { findSlug } from '@/lib/products';
 
 // 가격은 쿠팡 파트너스에서 링크를 만든 날 기준 (API 미승인 상태라 실시간 갱신 불가)
 const priceNote = (date?: string) =>
@@ -15,6 +16,7 @@ const priceNote = (date?: string) =>
 
 export default function Home() {
   const product: any = productData;
+  const mainSlug = findSlug(product);
 
   // 방문 수는 계속 집계하되 화면에는 표시하지 않음 (낮은 숫자가 신뢰를 떨어뜨림)
   React.useEffect(() => {
@@ -119,7 +121,7 @@ export default function Home() {
           <a 
             href={buyLink} 
             target="_blank" 
-            rel="noopener noreferrer"
+            rel="sponsored noopener noreferrer"
             onClick={handleBuyClick}
             className="premium-button w-full mt-6"
           >
@@ -130,6 +132,11 @@ export default function Home() {
           <p className="text-[10px] text-gray-500 mt-4 leading-tight">
             * 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.
           </p>
+          {mainSlug && (
+            <Link href={`/p/${mainSlug}`} className="text-xs text-blue-400 hover:underline mt-3">
+              비슷한 가격대 노트북과 비교해 보기
+            </Link>
+          )}
         </div>
       </section>
 
@@ -283,7 +290,7 @@ export default function Home() {
                   <a
                     href={rec.link || rec.afLink || `https://www.coupang.com/np/search?q=${encodeURIComponent(rec.searchKeyword || rec.title)}`}
                     target="_blank"
-                    rel="noopener noreferrer"
+                    rel="sponsored noopener noreferrer"
                     className="hover:underline"
                   >
                     {rec.title}
@@ -304,13 +311,18 @@ export default function Home() {
                   <a 
                     href={rec.link || rec.afLink || `https://www.coupang.com/np/search?q=${encodeURIComponent(rec.searchKeyword || rec.title)}`}
                     target="_blank"
-                    rel="noopener noreferrer"
+                    rel="sponsored noopener noreferrer"
                     aria-label={`${rec.title} 쿠팡에서 보기`}
                     className="p-3 rounded-full bg-white/5 hover:bg-white/10 text-gray-400 hover:text-white transition"
                   >
                     <ShoppingCart size={20} aria-hidden="true" />
                   </a>
                 </div>
+                {findSlug(rec) && (
+                  <Link href={`/p/${findSlug(rec)}`} className="text-sm text-blue-400 hover:underline inline-flex items-center gap-1">
+                    자세히 보기 <ArrowRight size={14} aria-hidden="true" />
+                  </Link>
+                )}
               </div>
             </motion.div>
           ))}
