@@ -1,5 +1,5 @@
 import { MetadataRoute } from 'next';
-import { products, SITE_URL } from '@/lib/products';
+import { products, guides, SITE_URL } from '@/lib/products';
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
@@ -15,6 +15,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: 'monthly',
       priority: 0.8,
     },
+    ...guides.map((g) => ({
+      url: `${SITE_URL}/guide/${g.slug}`,
+      lastModified: new Date(g.date),
+      changeFrequency: 'monthly' as const,
+      priority: 0.9,
+    })),
     ...products.map((p) => ({
       url: `${SITE_URL}/p/${p.slug}`,
       lastModified: new Date(p.priceDate || '2026-11-26'),

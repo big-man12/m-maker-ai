@@ -8,7 +8,7 @@ import { incrementHit } from '../lib/counter-store';
 
 import productData from '@/data/product.json';
 import curationData from '@/data/curation.json';
-import { findSlug } from '@/lib/products';
+import { findSlug, guides } from '@/lib/products';
 
 // 가격은 쿠팡 파트너스에서 링크를 만든 날 기준 (API 미승인 상태라 실시간 갱신 불가)
 const priceNote = (date?: string) =>
@@ -85,6 +85,14 @@ export default function Home() {
           </div>
         </motion.div>
       </section>
+
+      {/* 구매 가이드 */}
+      {guides.map((g) => (
+        <Link key={g.slug} href={`/guide/${g.slug}`} className="block glass-card p-5 text-center hover:border-blue-500/40 transition">
+          <span className="text-xs text-blue-400 font-bold">노트북 구매 가이드</span>
+          <span className="block text-lg md:text-xl font-bold mt-1">{g.title} →</span>
+        </Link>
+      ))}
 
       {/* AI Summary Card */}
       <section className="grid grid-cols-1 md:grid-cols-3 gap-6">

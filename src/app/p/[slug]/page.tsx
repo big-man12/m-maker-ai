@@ -9,6 +9,7 @@ import {
   SITE_URL,
   DEFAULT_PRICE_DATE,
   DISCLOSURE,
+  guides,
   type Product,
 } from '@/lib/products';
 
@@ -122,6 +123,33 @@ export default async function ProductPage({ params }: Props) {
           </div>
         </div>
       </section>
+
+      {/* 공식 사양 (출처 확인한 값만) */}
+      {p.specs && (
+        <section className="glass-card space-y-4">
+          <h2 className="text-xl font-bold">주요 사양</h2>
+          <dl className="grid grid-cols-2 md:grid-cols-4 gap-6">
+            {[['운영체제', p.specs.os], ['화면', p.specs.screen], ['무게', p.specs.weight], ['참고', p.specs.extra]]
+              .filter(([, v]) => v)
+              .map(([k, v]) => (
+                <div key={k} className="space-y-1">
+                  <dt className="text-gray-500 text-xs">{k}</dt>
+                  <dd className="text-white font-medium">{v}</dd>
+                </div>
+              ))}
+          </dl>
+          <p className="text-xs text-gray-500">
+            출처: <a href={p.specs.source} target="_blank" rel="noopener noreferrer" className="underline">제조사 공식 사양</a> ({p.specs.checked} 확인). 구성에 따라 다를 수 있습니다.
+          </p>
+        </section>
+      )}
+
+      {guides.filter((g) => g.products.includes(p.slug)).map((g) => (
+        <Link key={g.slug} href={`/guide/${g.slug}`} className="block glass-card p-5 hover:border-blue-500/40 transition">
+          <span className="text-xs text-blue-400 font-bold">이 상품이 포함된 비교 가이드</span>
+          <span className="block text-lg font-bold mt-1">{g.title} →</span>
+        </Link>
+      ))}
 
       {/* 이런 분께 / 사기 전에 확인 */}
       <section className="grid grid-cols-1 md:grid-cols-2 gap-6">

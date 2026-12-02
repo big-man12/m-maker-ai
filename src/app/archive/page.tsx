@@ -5,7 +5,7 @@ import { motion } from 'framer-motion';
 import { ArrowLeft, ArrowRight, ExternalLink } from 'lucide-react';
 import Link from 'next/link';
 import curationData from '@/data/curation.json';
-import { products, findSlug } from '@/lib/products';
+import { products, findSlug, guides } from '@/lib/products';
 
 export default function ArchivePage() {
   const { mainProduct } = curationData;
@@ -53,6 +53,13 @@ export default function ArchivePage() {
             </p>
           </motion.div>
         </header>
+
+        {guides.map((g) => (
+          <Link key={g.slug} href={`/guide/${g.slug}`} className="block glass-card p-5 mb-12 hover:border-blue-500/40 transition">
+            <span className="text-xs text-blue-400 font-bold">노트북 구매 가이드</span>
+            <span className="block text-lg font-bold mt-1">{g.title} →</span>
+          </Link>
+        ))}
 
         {/* Main Product Card (Hero) */}
         <section className="mb-20">

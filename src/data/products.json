@@ -19,7 +19,15 @@
       "영상 편집처럼 오래 무거운 작업을 하면 팬이 있는 프로 모델보다 성능 유지가 불리할 수 있습니다",
       "메모리와 저장공간은 구매 후 늘릴 수 없으니 옵션을 먼저 확인하세요",
       "윈도 전용 프로그램(일부 공공기관·회계 프로그램)을 써야 하는지 확인하세요"
-    ]
+    ],
+    "specs": {
+      "os": "macOS",
+      "screen": "13.6인치",
+      "weight": "1.23kg",
+      "extra": "팬 없는 구조",
+      "source": "https://support.apple.com/126320",
+      "checked": "2026-12-02"
+    }
   },
   {
     "slug": "macbook-air-15-m5",
@@ -41,7 +49,15 @@
       "13인치보다 무게와 부피가 늘어나 매일 들고 다니기엔 차이가 느껴질 수 있습니다",
       "팬이 없는 구조라 장시간 고부하 작업은 프로 모델이 유리합니다",
       "메모리와 저장공간 옵션을 구매 전에 확인하세요"
-    ]
+    ],
+    "specs": {
+      "os": "macOS",
+      "screen": "15.3인치",
+      "weight": "1.51kg",
+      "extra": "팬 없는 구조",
+      "source": "https://support.apple.com/126321",
+      "checked": "2026-12-02"
+    }
   },
   {
     "slug": "macbook-pro-14-m5",
@@ -63,7 +79,15 @@
       "문서·웹 위주라면 에어로도 충분해 가격 대비 이득이 적을 수 있습니다",
       "에어보다 무겁습니다",
       "같은 이름이라도 칩·메모리 옵션에 따라 가격 차이가 크니 상세 옵션을 확인하세요"
-    ]
+    ],
+    "specs": {
+      "os": "macOS",
+      "screen": "14.2인치",
+      "weight": "1.55kg",
+      "extra": "냉각 팬, 배터리 72.4Wh",
+      "source": "https://support.apple.com/125405",
+      "checked": "2026-12-02"
+    }
   },
   {
     "slug": "macbook-neo",
@@ -84,7 +108,15 @@
     "checkPoints": [
       "상위 맥북 에어와 비교해 화면, 단자, 메모리 구성이 다를 수 있으니 상세 사양을 확인하세요",
       "영상 편집 등 무거운 작업이 목적이라면 상위 모델을 고려하세요"
-    ]
+    ],
+    "specs": {
+      "os": "macOS",
+      "screen": "13.0인치",
+      "weight": "1.23kg",
+      "extra": "메모리 8GB, 배터리 36.5Wh",
+      "source": "https://support.apple.com/126322",
+      "checked": "2026-12-02"
+    }
   },
   {
     "slug": "lg-gram-ai-16",
@@ -106,7 +138,15 @@
     "checkPoints": [
       "가벼운 설계라 고사양 게임이나 무거운 그래픽 작업용은 아닙니다",
       "같은 모델명이라도 CPU·색상·용량 옵션이 여러 개이니 상품명을 확인하세요"
-    ]
+    ],
+    "specs": {
+      "os": "Windows",
+      "screen": "16인치 WQXGA(2560×1600)",
+      "weight": "1,199g",
+      "extra": "배터리 77Wh",
+      "source": "https://www.lge.co.kr/notebook/16zb90s-ga5wk",
+      "checked": "2026-12-02"
+    }
   },
   {
     "slug": "galaxy-book5-pro-16",
@@ -128,7 +168,15 @@
     "checkPoints": [
       "16인치라 휴대성은 14인치 모델보다 떨어집니다",
       "고사양 게임용 그래픽 카드는 없는 구성이니 게임 목적이라면 다른 모델을 보세요"
-    ]
+    ],
+    "specs": {
+      "os": "Windows",
+      "screen": "16인치 AMOLED(2880×1800, 최대 120Hz)",
+      "weight": "1.56kg",
+      "extra": "배터리 76.1Wh(일반값)",
+      "source": "https://www.samsung.com/uk/computers/galaxy-book/galaxy-book5-pro-16-inch-ultra-7-16gb-1tb-np960xha-kg2uk/",
+      "checked": "2026-12-02"
+    }
   },
   {
     "slug": "lenovo-ideapad-slim5-14",
@@ -150,7 +198,15 @@
     "checkPoints": [
       "국내 서비스센터 수가 삼성·LG보다 적을 수 있으니 가까운 센터를 확인하세요",
       "CPU와 메모리 옵션이 판매처마다 다를 수 있으니 상품명을 확인하세요"
-    ]
+    ],
+    "specs": {
+      "os": "Windows",
+      "screen": "14인치",
+      "weight": "1.34~1.47kg(구성별)",
+      "extra": "메모리 슬롯 2개(최대 32GB)",
+      "source": "https://psref.lenovo.com/syspool/Sys/PDF/IdeaPad/IdeaPad_Slim_5_14AGP11/IdeaPad_Slim_5_14AGP11_Spec.html",
+      "checked": "2026-12-02"
+    }
   },
   {
     "slug": "belkin-4in1-usb-c-hub",

@@ -15,7 +15,19 @@ export type Product = {
   summary: string;
   goodFor: string[];
   checkPoints: string[];
+  // 제조사 공식 자료로 확인한 사양만 넣음 (source: 출처 주소, checked: 확인한 날)
+  specs?: { os: string; screen: string; weight: string; extra?: string; source: string; checked: string };
 };
+
+// 가이드 글 목록 (sitemap, 홈·상품 페이지 링크에 사용)
+export const guides = [
+  {
+    slug: 'student-laptop-2026',
+    title: '2026 대학생 노트북 추천: 예산별 7종 가격·무게 비교',
+    date: '2026-12-02',
+    products: ['macbook-neo', 'lenovo-ideapad-slim5-14', 'macbook-air-13-m5', 'lg-gram-ai-16', 'galaxy-book5-pro-16', 'macbook-air-15-m5', 'macbook-pro-14-m5'],
+  },
+];
 
 export const SITE_URL = 'https://m-maker-ai.vercel.app';
 export const DEFAULT_PRICE_DATE = '2026-11-26';
