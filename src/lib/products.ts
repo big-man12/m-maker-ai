@@ -22,6 +22,12 @@ export type Product = {
 // 가이드 글 목록 (sitemap, 홈·상품 페이지 링크에 사용)
 export const guides = [
   {
+    slug: 'macbook-vs-gram',
+    title: '맥북 에어 vs LG 그램 16 비교: 무게·화면·가격으로 고르는 법',
+    date: '2026-12-02',
+    products: ['macbook-air-13-m5', 'macbook-air-15-m5', 'lg-gram-ai-16'],
+  },
+  {
     slug: 'student-laptop-2026',
     title: '2026 대학생 노트북 추천: 예산별 7종 가격·무게 비교',
     date: '2026-12-02',

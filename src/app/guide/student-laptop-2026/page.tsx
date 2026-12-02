@@ -1,7 +1,8 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { ArrowLeft, ArrowRight } from 'lucide-react';
-import { products, getProduct, priceToNumber, SITE_URL, DEFAULT_PRICE_DATE, DISCLOSURE, type Product } from '@/lib/products';
+import { ArrowLeft } from 'lucide-react';
+import { Pick } from '@/components/GuidePick';
+import { products, priceToNumber, SITE_URL, DEFAULT_PRICE_DATE, DISCLOSURE, type Product } from '@/lib/products';
 
 // 2026-12-02 작성. 사양은 제조사 공식 자료(products.json 의 specs.source)로 확인한 값만 사용.
 const SLUG = 'student-laptop-2026';
@@ -53,31 +54,6 @@ function Row({ p }: { p: Product }) {
       <td className="p-3 whitespace-nowrap">{p.specs?.weight}</td>
       <td className="p-3 whitespace-nowrap">{p.specs?.os}</td>
     </tr>
-  );
-}
-
-function Pick({ slug, why }: { slug: string; why: string }) {
-  const p = getProduct(slug);
-  if (!p) return null;
-  return (
-    <div className="glass-card p-6 flex flex-col sm:flex-row gap-5 items-start">
-      <div className="w-full sm:w-32 aspect-square rounded-xl bg-white overflow-hidden flex-shrink-0">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={p.image} alt={p.title} referrerPolicy="no-referrer" loading="lazy" className="w-full h-full object-contain p-2" />
-      </div>
-      <div className="space-y-2 flex-1">
-        <h3 className="text-lg font-bold">
-          <Link href={`/p/${p.slug}`} className="hover:text-blue-400 hover:underline">{p.title}</Link>
-        </h3>
-        <p className="text-gray-300 leading-relaxed">{why}</p>
-        <div className="flex flex-wrap items-center gap-4 pt-1">
-          <span className="text-xl font-black text-white">{p.price}원</span>
-          <a href={p.link} target="_blank" rel="sponsored noopener noreferrer" className="text-sm font-bold text-blue-400 hover:underline inline-flex items-center gap-1">
-            쿠팡에서 보기 <ArrowRight size={14} aria-hidden="true" />
-          </a>
-        </div>
-      </div>
-    </div>
   );
 }
 

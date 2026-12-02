@@ -24,7 +24,7 @@
       "os": "macOS",
       "screen": "13.6인치",
       "weight": "1.23kg",
-      "extra": "팬 없는 구조",
+      "extra": "팬 없는 구조, 배터리 53.8Wh",
       "source": "https://support.apple.com/126320",
       "checked": "2026-12-02"
     }
@@ -54,7 +54,7 @@
       "os": "macOS",
       "screen": "15.3인치",
       "weight": "1.51kg",
-      "extra": "팬 없는 구조",
+      "extra": "팬 없는 구조, 배터리 66.5Wh",
       "source": "https://support.apple.com/126321",
       "checked": "2026-12-02"
     }
