@@ -1,5 +1,5 @@
 {
-  "title": "Apple 맥북 에어 13 M5 (미드나이트)",
+  "title": "Apple 맥북 에어 13 M5 (16GB, 512GB, 미드나이트)",
   "subtitle": "일상과 업무, 완벽한 균형을 선사하는 휴대성",
   "summary": "휴대성에 최적화된 13인치 디자인과 강력한 M5 칩의 만남.\n가벼운 무게와 뛰어난 성능으로 언제 어디서든 생산성을 발휘합니다.\n매력적인 미드나이트 색상으로 스타일까지 놓치지 않는 선택입니다.",
   "pros": [
@@ -44,7 +44,7 @@
     },
     {
       "label": "가격",
-      "value": "1,965,510원"
+      "value": "1,934,860원"
     }
   ],
   "comparison": {
@@ -66,10 +66,11 @@
     }
   ],
   "originalPrice": "2,190,000",
-  "discountRate": "10%",
-  "price": "1,965,510",
-  "image": "https://images.unsplash.com/photo-1541807084-5c52b6b3adef?q=80&w=1000",
+  "discountRate": "11%",
+  "price": "1,934,860",
+  "image": "https://thumbnail.coupangcdn.com/thumbnails/remote/640x640ex/image/rs_quotation_api/ifm5wvwp/d70eeb09eb534e58bd65177cd97b8a55.jpg",
   "searchKeyword": "맥북 에어 13 M5",
   "link": "https://link.coupang.com/a/iZlePygiDQ",
-  "priceDate": "2026-11-26"
+  "priceDate": "2026-12-12",
+  "slug": "macbook-air-13-m5"
 }

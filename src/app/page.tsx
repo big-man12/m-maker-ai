@@ -71,7 +71,11 @@ export default function Home() {
            className="relative group mt-12 max-w-5xl mx-auto"
         >
           <div className="absolute inset-0 bg-blue-600/20 blur-[100px] rounded-full group-hover:bg-blue-600/30 transition-all"></div>
-          <div className="relative aspect-square md:aspect-[16/10] w-full rounded-[32px] border border-white/10 shadow-[0_0_50px_rgba(255,255,255,0.1)] bg-white overflow-hidden flex items-center justify-center animate-float">
+          <Link
+            href={mainSlug ? `/p/${mainSlug}` : buyLink}
+            aria-label={`${product.title} 상세 보기`}
+            className="relative aspect-square md:aspect-[16/10] w-full rounded-[32px] border border-white/10 shadow-[0_0_50px_rgba(255,255,255,0.1)] bg-white overflow-hidden flex items-center justify-center animate-float cursor-pointer"
+          >
             <img 
               src={product.image} 
               alt={product.title}
@@ -82,7 +86,7 @@ export default function Home() {
               }}
               className="relative w-full h-full object-contain p-4 md:p-12 transition duration-700 group-hover:scale-105"
             />
-          </div>
+          </Link>
         </motion.div>
       </section>
 
@@ -278,7 +282,11 @@ export default function Home() {
               whileHover={{ y: -10 }}
               className="glass-card group overflow-hidden flex flex-col"
             >
-              <div className="relative aspect-square overflow-hidden rounded-2xl mb-6">
+              <Link
+                href={findSlug(rec) ? `/p/${findSlug(rec)}` : (rec.link || `https://www.coupang.com/np/search?q=${encodeURIComponent(rec.searchKeyword || rec.title)}`)}
+                aria-label={`${rec.title} 상세 보기`}
+                className="relative block aspect-square overflow-hidden rounded-2xl mb-6"
+              >
                 <img 
                   src={rec.image} 
                   alt={rec.title}
@@ -290,9 +298,9 @@ export default function Home() {
                   className="w-full h-full object-cover transition duration-500 group-hover:scale-110"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-6">
-                  <span className="text-white font-bold text-sm tracking-tighter">쿠팡에서 보기</span>
+                  <span className="text-white font-bold text-sm tracking-tighter">{findSlug(rec) ? '자세히 보기' : '쿠팡에서 보기'}</span>
                 </div>
-              </div>
+              </Link>
               <div className="space-y-3 flex-1">
                 <h3 className="text-xl font-bold text-gray-100 group-hover:text-blue-400 transition-colors">
                   <a

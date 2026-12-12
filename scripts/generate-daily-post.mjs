@@ -23,15 +23,19 @@ const AFFILIATE_PRODUCTS = JSON.parse(fs.readFileSync(productsFilePath, "utf8"))
 const DEFAULT_IMAGE = "https://images.unsplash.com/photo-1517336714731-489689fd1ca8?q=80&w=1000";
 const DISCLOSURE = "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.";
 
-// 실행할 때마다(월 1회) 메인 노트북을 바꿔가며 소개.
+// 실행할 때마다(매일 오전 8시) 메인 노트북을 바꿔가며 소개.
 // compare: 메인과 비교할 다른 노트북 3개, recommendations: 비교 노트북 + 액세서리 + 나머지 노트북
 export function pickProducts(now = Date.now()) {
-  const laptops = AFFILIATE_PRODUCTS.filter((p) => p.type === "laptop");
+  // 일시품절(soldOut: true) 노트북은 메인 순환에서 제외 (비교·추천 목록에는 남김)
+  const allLaptops = AFFILIATE_PRODUCTS.filter((p) => p.type === "laptop");
+  const inStock = allLaptops.filter((p) => !p.soldOut);
+  const laptops = inStock.length ? [...inStock, ...allLaptops.filter((p) => p.soldOut)] : allLaptops;
+  const rotation = inStock.length || laptops.length;
   const accessories = AFFILIATE_PRODUCTS.filter((p) => p.type === "accessory");
-  // 월 1회 실행이므로 "월" 단위로 순환 (일 단위면 28·35일 간격에서 같은 상품이 반복됨)
-  const d = new Date(now);
-  const monthIndex = d.getUTCFullYear() * 12 + d.getUTCMonth();
-  const mainIdx = monthIndex % laptops.length;
+  // 매일 실행이므로 한국 날짜(UTC+9) 기준 "일" 단위로 순환
+  const DAY_MS = 24 * 60 * 60 * 1000;
+  const dayIndex = Math.floor((now + 9 * 60 * 60 * 1000) / DAY_MS);
+  const mainIdx = ((dayIndex % rotation) + rotation) % rotation;
   const main = laptops[mainIdx];
   const otherLaptops = [...laptops.slice(mainIdx + 1), ...laptops.slice(0, mainIdx)];
   const compare = otherLaptops.slice(0, 3);

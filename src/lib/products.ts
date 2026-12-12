@@ -12,6 +12,7 @@ export type Product = {
   link: string;
   image: string;
   priceDate?: string;
+  soldOut?: boolean; // 갱신할 때 쿠팡에서 일시품절이었던 상품
   summary: string;
   goodFor: string[];
   checkPoints: string[];

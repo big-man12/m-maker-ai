@@ -68,7 +68,11 @@ export default function ArchivePage() {
             animate={{ opacity: 1, scale: 1 }}
             className="glass-card overflow-hidden grid grid-cols-1 lg:grid-cols-2 gap-8 items-center"
           >
-            <div className="aspect-square overflow-hidden bg-white/5">
+            <Link
+              href={mainSlug ? `/p/${mainSlug}` : getCoupangLink(mainProduct)}
+              aria-label={`${mainProduct.title} 상세 보기`}
+              className="block aspect-square overflow-hidden bg-white/5"
+            >
               <img 
                 src={mainProduct.image} 
                 alt={mainProduct.title}
@@ -78,7 +82,7 @@ export default function ArchivePage() {
                 }}
                 className="w-full h-full object-cover transition duration-700 hover:scale-110"
               />
-            </div>
+            </Link>
             <div className="p-8 lg:p-12 space-y-6">
               <div className="inline-block px-3 py-1 bg-blue-500/10 border border-blue-500/20 text-blue-400 text-xs font-bold rounded-full">
                 MAIN RECOMMENDATION
