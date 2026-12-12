@@ -67,7 +67,7 @@ export async function generateDailyPost() {
       const model = genAI.getGenerativeModel({ model: modelId });
 
       const prompt = `
-        당신은 대한민국 최고의 IT/가전 전문 리뷰어이자 SNS 마케팅 전문가입니다.
+        당신은 노트북 구매 정보를 정리하는 에디터입니다. 제품을 직접 써 보지 않았으므로 사용 후기처럼 쓰지 않습니다.
         오늘의 메인 추천 제품은 "${main.title}" 입니다. (쿠팡 판매가 ${main.price}원)
         함께 비교할 다른 노트북은 다음과 같습니다:
 ${compare.map((p, i) => `        ${i + 1}. ${p.title} (${p.price}원)`).join('\n')}
@@ -81,6 +81,10 @@ ${accessories.map((p) => `        - ${p.title} (${p.price}원)`).join('\n')}
         1. AI가 쓴 티가 나지 않도록 자연스러운 구어체와 담백한 어조를 사용하세요.
         2. 이모지(🔔, 🚀, ★ 등)와 과도한 수식어 사용을 엄격히 금지합니다.
         3. 사실이 확실하지 않은 사양은 단정하지 말고 일반적인 표현을 쓰세요.
+        4. "최고", "최저가", "1위", "완벽한", "압도적" 같은 최상급·순위 표현을 쓰지 마세요.
+        5. "직접 써 보니", "내돈내산", "리뷰어로서" 처럼 직접 사용한 것처럼 보이는 표현을 쓰지 마세요.
+        6. 배터리 사용 시간, 성능 수치 등 근거 없는 숫자를 쓰지 마세요.${main.specs ? `
+        7. 사양 수치는 확인된 공식 값만 쓰세요: 무게 ${main.specs.weight}, 화면 ${main.specs.screen}, 운영체제 ${main.specs.os}.` : ''}
 
         [응답 JSON 형식]
         {

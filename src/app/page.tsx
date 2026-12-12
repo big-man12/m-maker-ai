@@ -35,6 +35,10 @@ export default function Home() {
 
   return (
     <main className="min-h-screen p-4 md:p-12 max-w-6xl mx-auto space-y-12">
+      {/* 대가성 문구: 첫 화면 맨 위 */}
+      <p className="text-center text-xs text-gray-400 border border-gray-700 rounded-lg px-4 py-2">
+        이 페이지는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.
+      </p>
       {/* Hero Section */}
       <section className="text-center space-y-6 pt-12">
         <motion.div 
@@ -43,7 +47,7 @@ export default function Home() {
           className="inline-flex items-center gap-2 px-4 py-1 rounded-full bg-blue-500/10 border border-blue-500/20 text-blue-400 text-sm font-medium"
         >
           <Sparkles size={16} />
-          <span>AI가 직접 분석한 오늘의 프리미엄 리뷰</span>
+          <span>오늘의 노트북 가격·사양 비교</span>
         </motion.div>
         
         <motion.h1 
