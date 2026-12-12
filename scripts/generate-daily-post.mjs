@@ -219,44 +219,12 @@ ${DISCLOSURE}
         console.error("❌ 디스코드 알림 실패:", dsError.message);
       }
 
-      // 인스타그램 자동 포스팅
+      // 인스타그램 자동 포스팅 (Instagram 로그인 방식 API: graph.instagram.com)
       try {
-        console.log("📸 인스타그램 자동 포스팅 시도 중...");
-        const businessId = process.env.INSTAGRAM_BUSINESS_ID;
-        const accessToken = process.env.INSTAGRAM_ACCESS_TOKEN;
-
-        if (businessId && accessToken) {
-          const imageUrl = product.image;
-          const caption = `${DISCLOSURE}\n\n${fullData.promo.instagram}\n\n👉 상세 정보 및 최저가 확인: https://m-maker-ai.vercel.app\n#쿠팡파트너스 #맥북 #추천템`;
-
-          const controller = new AbortController();
-          const timeoutId = setTimeout(() => controller.abort(), 20000);
-
-          const containerRes = await fetch(
-            `https://graph.facebook.com/v19.0/${businessId}/media?image_url=${encodeURIComponent(imageUrl)}&caption=${encodeURIComponent(caption)}&access_token=${accessToken}`,
-            { method: 'POST', signal: controller.signal }
-          );
-          const containerData = await containerRes.json();
-
-          if (containerData.id) {
-            const publishRes = await fetch(
-              `https://graph.facebook.com/v19.0/${businessId}/media_publish?creation_id=${containerData.id}&access_token=${accessToken}`,
-              { method: 'POST', signal: controller.signal }
-            );
-            const publishData = await publishRes.json();
-            clearTimeout(timeoutId);
-            if (publishData.id) {
-              console.log("✨ 인스타그램 자동 포스팅 성공! ID:", publishData.id);
-            } else {
-              console.error("❌ 인스타그램 게시 실패:", publishData.error?.message);
-            }
-          } else {
-            clearTimeout(timeoutId);
-            console.error("❌ 인스타그램 미디어 컨테이너 생성 실패:", containerData.error?.message);
-          }
-        } else {
-          console.warn("⚠️ 인스타그램 설정(ID/Token)이 없어 자동 포스팅을 건너뜁니다.");
-        }
+        await postToInstagram({
+          imageUrl: product.image,
+          caption: `${DISCLOSURE}\n\n${fullData.promo.instagram}\n\n상세 정보와 쿠팡 판매가: https://m-maker-ai.vercel.app/p/${main.slug}\n(프로필 링크에서도 볼 수 있어요)\n\n#노트북추천 #쿠팡파트너스 #노트북`,
+        });
       } catch (igError) {
         console.error("❌ 인스타그램 자동화 과정 중 오류 발생:", igError.message);
       }
@@ -272,6 +240,71 @@ ${DISCLOSURE}
     console.error("상세 에러:", error.message || error);
     process.exit(1);
   }
+}
+
+// ---- 인스타그램 게시 ----
+// 필요한 GitHub Secrets: INSTAGRAM_BUSINESS_ID(인스타그램 사용자 ID), INSTAGRAM_ACCESS_TOKEN(장기 토큰, 60일 유효)
+const IG_API = "https://graph.instagram.com/v21.0";
+
+async function igRequest(url, params, method = "POST") {
+  const body = new URLSearchParams(params);
+  const controller = new AbortController();
+  const timeoutId = setTimeout(() => controller.abort(), 20000);
+  try {
+    const res = method === "GET"
+      ? await fetch(`${url}?${body}`, { signal: controller.signal })
+      : await fetch(url, { method, body, signal: controller.signal });
+    return await res.json();
+  } finally {
+    clearTimeout(timeoutId);
+  }
+}
+
+// 장기 토큰은 60일 뒤 만료되므로 실행할 때마다 연장 요청 (발급 24시간 이후부터 가능)
+async function refreshInstagramToken(accessToken) {
+  const data = await igRequest("https://graph.instagram.com/refresh_access_token",
+    { grant_type: "ig_refresh_token", access_token: accessToken }, "GET");
+  if (data.expires_in) {
+    const days = Math.floor(data.expires_in / 86400);
+    console.log(`🔑 인스타그램 토큰 연장 완료: ${days}일 남음`);
+    if (data.access_token && data.access_token !== accessToken) {
+      console.warn("⚠️ 인스타그램이 새 토큰 문자열을 돌려줬습니다. GitHub Secrets의 INSTAGRAM_ACCESS_TOKEN을 새로 발급한 토큰으로 바꿔 주세요.");
+    }
+  } else {
+    console.warn("⚠️ 인스타그램 토큰 연장 실패(발급 24시간 이내이거나 만료):", data.error?.message);
+  }
+}
+
+async function postToInstagram({ imageUrl, caption }) {
+  const userId = process.env.INSTAGRAM_BUSINESS_ID;
+  const accessToken = process.env.INSTAGRAM_ACCESS_TOKEN;
+  if (!userId || !accessToken) {
+    console.warn("⚠️ 인스타그램 설정(ID/Token)이 없어 자동 포스팅을 건너뜁니다.");
+    return;
+  }
+  // 인스타그램 API는 JPEG만 받음
+  if (!/\.jpe?g($|\?)/i.test(imageUrl)) {
+    console.warn(`⚠️ JPEG 이미지가 아니라서 인스타그램 게시를 건너뜁니다: ${imageUrl}`);
+    return;
+  }
+  console.log("📸 인스타그램 자동 포스팅 시도 중...");
+  await refreshInstagramToken(accessToken);
+
+  const container = await igRequest(`${IG_API}/${userId}/media`, { image_url: imageUrl, caption, access_token: accessToken });
+  if (!container.id) throw new Error(`미디어 컨테이너 생성 실패: ${container.error?.message}`);
+
+  // 컨테이너 준비 완료(FINISHED)까지 대기
+  for (let i = 0; i < 10; i++) {
+    const st = await igRequest(`${IG_API}/${container.id}`, { fields: "status_code", access_token: accessToken }, "GET");
+    if (st.status_code === "FINISHED") break;
+    if (st.status_code === "ERROR" || st.status_code === "EXPIRED") throw new Error(`미디어 처리 실패: ${st.status_code}`);
+    await new Promise((r) => setTimeout(r, 3000));
+  }
+
+  const published = await igRequest(`${IG_API}/${userId}/media_publish`, { creation_id: container.id, access_token: accessToken });
+  if (!published.id) throw new Error(`게시 실패: ${published.error?.message}`);
+  const info = await igRequest(`${IG_API}/${published.id}`, { fields: "permalink", access_token: accessToken }, "GET");
+  console.log("✨ 인스타그램 자동 포스팅 성공!", info.permalink || published.id);
 }
 
 // 직접 실행할 때만 생성 (import 시에는 실행하지 않음)
