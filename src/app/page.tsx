@@ -35,6 +35,23 @@ export default function Home() {
 
   return (
     <main className="min-h-screen p-4 md:p-12 max-w-6xl mx-auto space-y-12">
+      {/* 질문·답변 구조 데이터: 이 페이지 아래 'AI가 답해주는 궁금한 점'에 보이는 질문과 같음 (홈에서만) */}
+      {product.faqs?.length > 0 && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "FAQPage",
+              mainEntity: product.faqs.map((faq: any) => ({
+                "@type": "Question",
+                name: faq.question,
+                acceptedAnswer: { "@type": "Answer", text: faq.answer },
+              })),
+            }),
+          }}
+        />
+      )}
       {/* 대가성 문구: 첫 화면 맨 위 */}
       <p className="text-center text-xs text-gray-400 border border-gray-700 rounded-lg px-4 py-2">
         이 페이지는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.

@@ -1,0 +1,13 @@
+{
+ "date": "2026-12-21",
+ "source": "Google 트렌드",
+ "period": "대한민국, 지난 12개월",
+ "url": "https://trends.google.com/trends/explore?date=today%2012-m&geo=KR",
+ "scores": {
+  "노트북 추천": 52,
+  "노트북 가격": 30,
+  "노트북 비교": 12,
+  "가성비 노트북": 8,
+  "대학생 노트북": 6
+ }
+}

@@ -1,0 +1,408 @@
+{
+  "format": "opct-workflow-v1",
+  "exportedAt": "2026-12-21T00:00:00.000Z",
+  "name": "m-maker-ai 주간 마케팅 (검색어 점검 + SNS 홍보, 통합 v1)",
+  "desc": "① 구글 트렌드 수집 → ② 홈 제목 판단·적용(seo.json 만) → ③ 사이트·사이트맵 점검 → ④ 쓰레드·X·인스타 초안 → ⑤ 규칙 검사 → ⑥ 전체 검증 → 브리핑 (커밋·배포·SNS 게시는 사람이)",
+  "mode": "relay",
+  "prompt": "[목표]\n매주 한 번 m-maker-ai(~/startup/m-maker-ai)의 검색 노출과 SNS 홍보를 함께 챙깁니다. 가장 많이 검색되는 노트북 검색어로 홈 제목을 유지·조정하고, 사이트 상태를 확인한 뒤, 규칙을 지킨 이번 주 홍보글을 만들어 승인을 요청합니다.\n\n[수행 절차]\n① 구글 트렌드 수집 → ② 홈 제목 판단·적용 → ③ 사이트·검색 점검 → ④ 홍보글 초안 → ⑤ 규칙 검사 → ⑥ 전체 검증 → 브리핑\n\n[안전·예외 규칙]\n- 결과는 opct_marketing/ 에만 씁니다. src/data/seo.json 은 opct/run.sh seo-apply 로만 바뀝니다(1위 변경 + 1.2배 이상일 때만, 백업·기록, SEO_AUTO_OFF 로 멈춤).\n- 코드·상품 자료를 바꾸지 않고, 커밋·배포·SNS 게시를 하지 않습니다.\n- 광고 표시는 모든 글의 첫 줄에, 가격은 기준일과 함께, 써 본 척하는 표현과 최상급 표현은 쓰지 않습니다. 숫자는 화면·자료에서 읽은 것만 씁니다.\n\n[출력 형식]\n- 검색어·제목 결과 / 이번 주 홍보글 / 사용자가 할 일",
+  "workflow": {
+    "nodes": [
+      {
+        "id": "n_1",
+        "type": "folder",
+        "label": "m-maker-ai 폴더 (읽기 전용)",
+        "x": 1100,
+        "y": 665,
+        "config": {
+          "path": "~/startup/m-maker-ai",
+          "mode": "read",
+          "filenameTemplate": "{{date}}-{{agent}}.md",
+          "includeSubdirs": false,
+          "openOnFinish": false,
+          "pattern": "",
+          "maxFiles": 12
+        }
+      },
+      {
+        "id": "n_2",
+        "type": "folder",
+        "label": "마케팅 결과 폴더 (쓰기)",
+        "x": 1400,
+        "y": 665,
+        "config": {
+          "path": "~/startup/m-maker-ai/opct_marketing",
+          "mode": "read_write",
+          "filenameTemplate": "{{date}}-{{agent}}.md",
+          "includeSubdirs": false,
+          "openOnFinish": true,
+          "pattern": "",
+          "maxFiles": 12
+        }
+      },
+      {
+        "id": "n_3",
+        "type": "agent",
+        "label": "① 구글 트렌드 수집",
+        "x": 90,
+        "y": 320,
+        "config": {
+          "agentId": "developer",
+          "prompt": "[목표]\n홈 제목에 쓸 검색어 인기를 Google 트렌드에서 읽어 숫자로 저장합니다. 판단은 하지 않습니다(다음 단계 스크립트가 함).\n\n[수행 절차]\n1. src/data/seo.json 과 opct_marketing/seo_history.md 를 읽어 지난 기준을 봅니다.\n2. 브라우저로 이 주소를 엽니다: https://trends.google.com/trends/explore?date=today%2012-m&geo=KR&q=%EB%85%B8%ED%8A%B8%EB%B6%81%20%EC%B6%94%EC%B2%9C,%EB%85%B8%ED%8A%B8%EB%B6%81%20%EA%B0%80%EA%B2%A9,%EB%85%B8%ED%8A%B8%EB%B6%81%20%EB%B9%84%EA%B5%90,%EA%B0%80%EC%84%B1%EB%B9%84%20%EB%85%B8%ED%8A%B8%EB%B6%81,%EB%8C%80%ED%95%99%EC%83%9D%20%EB%85%B8%ED%8A%B8%EB%B6%81\n   (노트북 추천, 노트북 가격, 노트북 비교, 가성비 노트북, 대학생 노트북 / 대한민국 / 지난 12개월)\n3. '시간 흐름에 따른 관심도 변화'의 **평균** 숫자 5개를 그대로 읽습니다. 화면에 없는 숫자는 지어내지 않습니다.\n4. 관련 검색어(인기·급상승)에 사이트 내용(노트북 가격·사양 비교)과 맞는 새 후보가 있으면, 지금 1위와 함께 같은 방법으로 한 번 더 비교해 평균을 읽습니다(최대 5개).\n5. `opct_marketing/seo_trends.json` 에 저장합니다:\n   {\"date\":\"<오늘 YYYY-MM-DD>\",\"source\":\"Google 트렌드\",\"period\":\"대한민국, 지난 12개월\",\"url\":\"<연 주소>\",\"scores\":{\"검색어\":평균, ...}}\n   한 번에 비교한 검색어만 넣습니다(서로 다른 비교의 숫자를 섞지 않음).\n6. 네이버·쓰레드·X·인스타 검색량은 공개 자료가 없거나 막혀 있으면 '확인 못 함'으로 seo_trends.md 에 적기만 합니다.\n7. 브라우저가 안 열리거나 숫자를 읽지 못하면 seo_trends.json 을 만들지 말고 이유를 보고합니다.\n\n[공통 규칙]\n- 먼저 연결된 폴더의 Agent.md·history.txt 를 읽고 지켜 온 결정을 따릅니다.\n- 쓰기는 opct_marketing/ 안에만 합니다. src/data/seo.json 은 `opct/run.sh seo-apply` 로만 바뀌고, 직접 고치지 않습니다. git 커밋·푸시·배포를 하지 않습니다.\n- 로그인이 필요한 화면은 열지 않고, 막힌 사이트는 다른 방법으로 우회하지 않습니다.\n- 같은 명령이 2번 실패하면 반복하지 말고 원인을 보고하고 멈춥니다.",
+          "model": "auto",
+          "subModel": "",
+          "effort": "",
+          "speedMode": "standard",
+          "timeoutMinutes": 0,
+          "machineId": "auto",
+          "disabled": false
+        }
+      },
+      {
+        "id": "n_4",
+        "type": "agent",
+        "label": "② 홈 제목 판단·적용",
+        "x": 500,
+        "y": 320,
+        "config": {
+          "agentId": "developer",
+          "prompt": "[목표]\n정해진 스크립트로 홈 제목을 유지할지 바꿀지 정하고, 바꿀 때만 적용합니다. AI 가 제목을 직접 정하거나 고치지 않습니다.\n\n[수행 절차]\n1. `opct/run.sh seo-check` 를 실행해 결과를 봅니다(파일 안 바뀜).\n2. 이어서 `opct/run.sh seo-apply` 를 **딱 한 번** 실행합니다.\n3. 출력 전체를 그대로 `opct_marketing/seo_report.md` 에 저장합니다. 첫 줄은 `SEO: KEPT`, `SEO: CHANGED`, `SEO: SKIPPED ...` 중 하나입니다.\n4. CHANGED 이면 보고서 끝에 '커밋·배포 후 구글 서치 콘솔 URL 검사에서 홈 색인 생성 요청 한 번', 되돌리기 방법(opct_marketing/seo_backup/<날짜>.json 을 src/data/seo.json 으로 복사), 멈추기 방법(opct_marketing/SEO_AUTO_OFF 파일 만들기)을 적습니다.\n\n[절대 하지 않는 것]\n- src/data/seo.json·opct/seo_apply.py·seo_trends.json 을 직접 고치지 않습니다. 결과를 바꾸려고 점수를 고치지 않습니다.\n\n[공통 규칙]\n- 먼저 연결된 폴더의 Agent.md·history.txt 를 읽고 지켜 온 결정을 따릅니다.\n- 쓰기는 opct_marketing/ 안에만 합니다. src/data/seo.json 은 `opct/run.sh seo-apply` 로만 바뀌고, 직접 고치지 않습니다. git 커밋·푸시·배포를 하지 않습니다.\n- 로그인이 필요한 화면은 열지 않고, 막힌 사이트는 다른 방법으로 우회하지 않습니다.\n- 같은 명령이 2번 실패하면 반복하지 말고 원인을 보고하고 멈춥니다.",
+          "model": "auto",
+          "subModel": "",
+          "effort": "",
+          "speedMode": "standard",
+          "timeoutMinutes": 0,
+          "machineId": "auto",
+          "disabled": false
+        }
+      },
+      {
+        "id": "n_5",
+        "type": "agent",
+        "label": "③ 사이트·검색 점검",
+        "x": 910,
+        "y": 320,
+        "config": {
+          "agentId": "developer",
+          "prompt": "[목표]\n배포된 m-maker-ai 사이트가 이번 주 홍보를 해도 되는 상태인지 확인합니다.\n\n[참고]\n앞 단계(②)에서 src/data/seo.json 이 바뀌었어도 배포 전이므로 사이트에는 아직 반영되지 않습니다. 사이트 점검은 지금 배포된 상태를 봅니다.\n\n[수행 절차]\n1. `opct/run.sh site-check`, `opct/run.sh sitemap-check`, `opct/run.sh prices` 를 차례로 실행합니다.\n2. `opct_marketing/site_status.md` 를 새로 씁니다. 첫 두 줄은 도구가 낸 그대로 `SITE_STATUS: ...`, `SITEMAP_STATUS: ...` 입니다.\n3. 그 아래에 상품별 가격·기준일 표(prices 결과)와, FIX_NEEDED 라면 무엇을 고쳐야 하는지 쉬운 말로 적습니다. 코드는 고치지 않습니다.\n\n[출력 형식]\n- 상태 2줄 / 가격 표 / 고칠 점\n\n[공통 규칙]\n- 먼저 연결된 폴더의 Agent.md·history.txt 를 읽고 지켜 온 결정을 따릅니다.\n- 쓰기는 opct_marketing/ 폴더 안에만 합니다(src/data/seo.json 은 ② 단계의 seo-apply 만 바꿈). 코드·src/data·설정은 읽기만 하고, git 커밋·푸시·배포를 하지 않습니다.\n- SNS 에 직접 올리지 않습니다. 게시는 사람이 승인한 뒤에만 합니다.\n- 쿠팡 사이트에 접속하거나 자료를 긁어오지 않습니다. 가격·사양은 `opct/run.sh prices` 와 사이트 가이드에 있는 숫자만 씁니다.\n- 셸 명령은 `opct/run.sh <도구>` 만 씁니다. 같은 명령이 2번 실패하면 반복하지 말고 원인을 보고하고 멈춥니다.\n- API 키·토큰은 마스킹합니다.",
+          "model": "auto",
+          "subModel": "",
+          "effort": "",
+          "speedMode": "standard",
+          "timeoutMinutes": 0,
+          "machineId": "auto",
+          "disabled": false
+        }
+      },
+      {
+        "id": "n_6",
+        "type": "agent",
+        "label": "④ 이번 주 홍보글 초안",
+        "x": 1320,
+        "y": 320,
+        "config": {
+          "agentId": "writer",
+          "prompt": "[목표]\n이번 주 쓰레드·X·인스타그램 홍보글 초안 1세트를 만듭니다. 목적은 사이트의 비교 가이드로 사람을 데려오는 것입니다.\n\n[주제 고르기]\n- `opct_marketing/history.jsonl` 을 읽고 최근 4번 쓴 주제는 피합니다. 파일이 없으면 처음입니다.\n- 후보: 크기 대비 무게 비교 / 예산별 고르기 / 맥 vs 윈도 고르는 법 / 메모리 8GB vs 16GB / 같이 사면 좋은 액세서리 / 학생 할인과 쿠팡 가격 비교하는 법 / 상품 1개 집중 소개.\n- 숫자는 site_status.md 의 가격표와 가이드 페이지에 있는 것만 씁니다. 지어내지 않습니다.\n\n[형식]\n- 쓰레드: 짧은 글 + 끝에 질문 1개(답글 유도). 링크는 본문에 넣지 않고 reply 에. topic_tag 는 '#' 없이 한 단어.\n- X: 본문은 짧게(X 기준 280자 이하), 링크는 reply 에.\n- 인스타그램: 캐러셀 5~7장 문구(slides) + 캡션. 링크는 '프로필 링크'로 안내. 해시태그 5개 이하.\n- 링크는 https://m-maker-ai.vercel.app 주소만 씁니다(가이드 또는 상품 페이지).\n\n[반드시 지킬 것]\n- threads.body, x.body, instagram.caption 의 첫 줄은 정확히 `[광고] 쿠팡 파트너스 활동으로 수수료를 받습니다`. 인스타 첫 장에도 '광고' 표시.\n- '최고·최저가·1위·완벽·압도적·보장·무조건' 같은 표현, '내돈내산·직접 써 보니' 처럼 써 본 척하는 표현은 쓰지 않습니다.\n- 가격을 쓰면 같은 글 안에 기준일(예: 12/12 쿠팡 판매가)을 쓰고, price_date 에 products.json 의 priceDate 를 그대로 넣습니다.\n\n[저장]\n1. `opct_marketing/latest.json` (형식: {\"date\",\"topic\",\"price_date\",\"threads\":{\"body\",\"reply\",\"topic_tag\"},\"x\":{\"body\",\"reply\"},\"instagram\":{\"caption\",\"slides\":[...]}})\n2. 같은 내용을 `opct_marketing/archive/<오늘 날짜>.json` 에도 저장\n3. 사람이 읽기 쉬운 `opct_marketing/posts.md` (채널별로 복사해 붙일 수 있게)\n4. `opct_marketing/history.jsonl` 에 {\"date\",\"topic\"} 한 줄 추가\n5. 이번 주제와 반응이 좋았던 형식을 AKAR(project: m-maker-ai-marketing)에 저장합니다.\n\n[공통 규칙]\n- 먼저 연결된 폴더의 Agent.md·history.txt 를 읽고 지켜 온 결정을 따릅니다.\n- 쓰기는 opct_marketing/ 폴더 안에만 합니다(src/data/seo.json 은 ② 단계의 seo-apply 만 바꿈). 코드·src/data·설정은 읽기만 하고, git 커밋·푸시·배포를 하지 않습니다.\n- SNS 에 직접 올리지 않습니다. 게시는 사람이 승인한 뒤에만 합니다.\n- 쿠팡 사이트에 접속하거나 자료를 긁어오지 않습니다. 가격·사양은 `opct/run.sh prices` 와 사이트 가이드에 있는 숫자만 씁니다.\n- 셸 명령은 `opct/run.sh <도구>` 만 씁니다. 같은 명령이 2번 실패하면 반복하지 말고 원인을 보고하고 멈춥니다.\n- API 키·토큰은 마스킹합니다.",
+          "model": "auto",
+          "subModel": "",
+          "effort": "",
+          "speedMode": "standard",
+          "timeoutMinutes": 0,
+          "machineId": "auto",
+          "disabled": false
+        }
+      },
+      {
+        "id": "n_7",
+        "type": "agent",
+        "label": "⑤ 홍보글 규칙 검사",
+        "x": 1730,
+        "y": 320,
+        "config": {
+          "agentId": "developer",
+          "prompt": "[목표]\n초안이 규칙을 지키는지 검사기로 확인합니다. 검사는 AI 가 판단하지 않고 스크립트 결과만 씁니다.\n\n[수행 절차]\n1. `opct/run.sh posts-lint` 를 한 번 실행합니다.\n2. 출력 전체를 그대로 `opct_marketing/lint_report.md` 에 저장합니다(첫 줄 `LINT: PASS` 또는 `LINT: FAIL`).\n3. FAIL 이어도 latest.json 을 직접 고치지 않습니다. 검증 단계가 초안 단계를 다시 돌립니다.\n\n[출력 형식]\n- LINT 결과 / 걸린 항목\n\n[공통 규칙]\n- 먼저 연결된 폴더의 Agent.md·history.txt 를 읽고 지켜 온 결정을 따릅니다.\n- 쓰기는 opct_marketing/ 폴더 안에만 합니다(src/data/seo.json 은 ② 단계의 seo-apply 만 바꿈). 코드·src/data·설정은 읽기만 하고, git 커밋·푸시·배포를 하지 않습니다.\n- SNS 에 직접 올리지 않습니다. 게시는 사람이 승인한 뒤에만 합니다.\n- 쿠팡 사이트에 접속하거나 자료를 긁어오지 않습니다. 가격·사양은 `opct/run.sh prices` 와 사이트 가이드에 있는 숫자만 씁니다.\n- 셸 명령은 `opct/run.sh <도구>` 만 씁니다. 같은 명령이 2번 실패하면 반복하지 말고 원인을 보고하고 멈춥니다.\n- API 키·토큰은 마스킹합니다.",
+          "model": "auto",
+          "subModel": "",
+          "effort": "",
+          "speedMode": "standard",
+          "timeoutMinutes": 0,
+          "machineId": "auto",
+          "disabled": false
+        }
+      },
+      {
+        "id": "n_8",
+        "type": "verify",
+        "label": "⑥ 전체 검증",
+        "x": 2140,
+        "y": 320,
+        "config": {
+          "requiredFiles": [
+            "seo_trends.json",
+            "seo_report.md",
+            "site_status.md",
+            "latest.json",
+            "lint_report.md"
+          ],
+          "jsonFiles": [
+            "seo_trends.json",
+            "latest.json"
+          ],
+          "regexPatterns": [
+            "SEO: (KEPT|CHANGED|SKIPPED)",
+            "SITE_STATUS: (OK|FIX_NEEDED)",
+            "LINT: PASS"
+          ],
+          "minBytes": 200,
+          "onFail": "auto_retry",
+          "maxRetries": 2,
+          "loopHint": "",
+          "folderPath": "~/startup/m-maker-ai/opct_marketing",
+          "disabled": false
+        }
+      },
+      {
+        "id": "n_9",
+        "type": "output",
+        "label": "주간 마케팅 브리핑",
+        "x": 2550,
+        "y": 320,
+        "config": {
+          "kind": "briefing",
+          "prompt": "이번 주 결과를 두 부분으로 보여 줍니다.\n\n[1부: 검색어·홈 제목]\n1) 검색어별 평균 관심도 표와 출처(Google 트렌드, 기간). 네이버·쓰레드·X·인스타는 확인 못 했으면 그렇다고 적습니다.\n2) 결과(SEO: 유지/변경/건너뜀)와 이유. 변경이면 이전 제목 → 새 제목.\n\n[2부: 이번 주 SNS 홍보]\n3) 사이트 상태(SITE_STATUS·SITEMAP_STATUS). FIX_NEEDED 면 맨 위에 '이번 주는 올리지 말고 먼저 고칠 것'.\n4) LINT 결과.\n5) 쓰레드(본문·첫 답글·주제 태그), X(본문·셀프 답글), 인스타(캡션·장별 문구)를 복사해 붙일 수 있게 그대로.\n\n[사용자가 할 일]\n- 제목이 바뀌었으면: 커밋·배포 → 구글 서치 콘솔 URL 검사에서 홈 색인 생성 요청 한 번\n- 홍보글: 확인 → 승인하면 각 SNS 에 게시(링크는 답글에) → 인스타 이미지는 장별 문구로 만들기\n- 새 가이드를 올렸으면 구글·네이버에 수집 요청\n코드 배포·SNS 게시는 하지 않았다는 점을 마지막에 적습니다."
+        }
+      },
+      {
+        "id": "n_10",
+        "type": "model",
+        "label": "모델 자동",
+        "x": 1100,
+        "y": -25,
+        "config": {
+          "modelId": "auto",
+          "subModel": "",
+          "effort": ""
+        }
+      },
+      {
+        "id": "n_11",
+        "type": "machine",
+        "label": "Auto · Best Mac",
+        "x": 1100,
+        "y": 785,
+        "config": {
+          "machineId": "auto"
+        }
+      },
+      {
+        "id": "n_12",
+        "type": "asset",
+        "label": "개발 스킬",
+        "x": 700,
+        "y": 905,
+        "config": {
+          "assetKind": "skill",
+          "assetId": "connect-ai-developer",
+          "path": "",
+          "fileUrl": "",
+          "mimeType": "",
+          "content": ""
+        }
+      },
+      {
+        "id": "n_13",
+        "type": "asset",
+        "label": "글쓰기 스킬",
+        "x": 1320,
+        "y": 530,
+        "config": {
+          "assetKind": "skill",
+          "assetId": "connect-ai-writer",
+          "path": "",
+          "fileUrl": "",
+          "mimeType": "",
+          "content": ""
+        }
+      },
+      {
+        "id": "n_14",
+        "type": "asset",
+        "label": "AKAR 장기 기억",
+        "x": 1500,
+        "y": 905,
+        "config": {
+          "assetKind": "akar",
+          "assetId": "akar",
+          "path": "",
+          "fileUrl": "",
+          "mimeType": "",
+          "content": "",
+          "memoryMode": "read_write",
+          "platform": "",
+          "project": "m-maker-ai-marketing"
+        }
+      }
+    ],
+    "edges": [
+      {
+        "id": "e_1",
+        "from": "n_3",
+        "to": "n_4"
+      },
+      {
+        "id": "e_2",
+        "from": "n_4",
+        "to": "n_5"
+      },
+      {
+        "id": "e_3",
+        "from": "n_5",
+        "to": "n_6"
+      },
+      {
+        "id": "e_4",
+        "from": "n_6",
+        "to": "n_7"
+      },
+      {
+        "id": "e_5",
+        "from": "n_7",
+        "to": "n_8"
+      },
+      {
+        "id": "e_6",
+        "from": "n_8",
+        "to": "n_9"
+      },
+      {
+        "id": "e_7",
+        "from": "n_1",
+        "to": "n_3"
+      },
+      {
+        "id": "e_8",
+        "from": "n_2",
+        "to": "n_3"
+      },
+      {
+        "id": "e_9",
+        "from": "n_10",
+        "to": "n_3"
+      },
+      {
+        "id": "e_10",
+        "from": "n_11",
+        "to": "n_3"
+      },
+      {
+        "id": "e_11",
+        "from": "n_1",
+        "to": "n_4"
+      },
+      {
+        "id": "e_12",
+        "from": "n_2",
+        "to": "n_4"
+      },
+      {
+        "id": "e_13",
+        "from": "n_10",
+        "to": "n_4"
+      },
+      {
+        "id": "e_14",
+        "from": "n_11",
+        "to": "n_4"
+      },
+      {
+        "id": "e_15",
+        "from": "n_1",
+        "to": "n_5"
+      },
+      {
+        "id": "e_16",
+        "from": "n_2",
+        "to": "n_5"
+      },
+      {
+        "id": "e_17",
+        "from": "n_10",
+        "to": "n_5"
+      },
+      {
+        "id": "e_18",
+        "from": "n_11",
+        "to": "n_5"
+      },
+      {
+        "id": "e_19",
+        "from": "n_1",
+        "to": "n_6"
+      },
+      {
+        "id": "e_20",
+        "from": "n_2",
+        "to": "n_6"
+      },
+      {
+        "id": "e_21",
+        "from": "n_10",
+        "to": "n_6"
+      },
+      {
+        "id": "e_22",
+        "from": "n_11",
+        "to": "n_6"
+      },
+      {
+        "id": "e_23",
+        "from": "n_1",
+        "to": "n_7"
+      },
+      {
+        "id": "e_24",
+        "from": "n_2",
+        "to": "n_7"
+      },
+      {
+        "id": "e_25",
+        "from": "n_10",
+        "to": "n_7"
+      },
+      {
+        "id": "e_26",
+        "from": "n_11",
+        "to": "n_7"
+      },
+      {
+        "id": "e_27",
+        "from": "n_12",
+        "to": "n_3"
+      },
+      {
+        "id": "e_28",
+        "from": "n_12",
+        "to": "n_4"
+      },
+      {
+        "id": "e_29",
+        "from": "n_12",
+        "to": "n_5"
+      },
+      {
+        "id": "e_30",
+        "from": "n_12",
+        "to": "n_7"
+      },
+      {
+        "id": "e_31",
+        "from": "n_13",
+        "to": "n_6"
+      },
+      {
+        "id": "e_32",
+        "from": "n_14",
+        "to": "n_6"
+      }
+    ]
+  }
+}

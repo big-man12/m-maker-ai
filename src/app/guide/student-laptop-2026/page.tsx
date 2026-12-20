@@ -16,8 +16,8 @@ export const metadata: Metadata = {
   title: `${TITLE} | Money Maker AI`,
   description: DESCRIPTION,
   alternates: { canonical: URL },
-  openGraph: { title: TITLE, description: DESCRIPTION, url: URL, siteName: 'Money Maker AI', locale: 'ko_KR', type: 'article' },
-  twitter: { card: 'summary_large_image', title: TITLE, description: DESCRIPTION },
+  openGraph: { title: TITLE, description: DESCRIPTION, url: URL, siteName: 'Money Maker AI', locale: 'ko_KR', type: 'article', images: [{ url: `${SITE_URL}/og/${SLUG}.png`, width: 1200, height: 630, alt: TITLE }] },
+  twitter: { card: 'summary_large_image', title: TITLE, description: DESCRIPTION, images: [`${SITE_URL}/og/${SLUG}.png`] },
 };
 
 const laptops = products

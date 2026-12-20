@@ -14,34 +14,25 @@ const geistMono = Geist_Mono({
 });
 
 import productData from '@/data/product.json';
+import seo from '@/data/seo.json';
 
 const dynamicKeywords = [
-  "노트북 비교", "제품 추천", "IT 가전", "쿠팡 파트너스",
+  ...seo.home.keywords, "쿠팡 파트너스",
   productData.title,
   ...(productData.searchKeyword?.split(' ') || []),
   productData.title.split(':')[0].trim() // "갤럭시 S24 울트라" 같이 핵심 모델명만 추출
 ];
 
-const faqSchema = productData.faqs ? {
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": productData.faqs.map((faq: any) => ({
-    "@type": "Question",
-    "name": faq.question,
-    "acceptedAnswer": {
-      "@type": "Answer",
-      "text": faq.answer
-    }
-  }))
-} : null;
+// 질문·답변 구조 데이터(FAQPage)는 화면에 그 질문이 보이는 홈(src/app/page.tsx)에서만 넣음
 
 export const metadata: Metadata = {
-  title: `${productData.title} | Money Maker AI`,
-  description: productData.subtitle || "노트북 가격·사양 비교 정리.",
+  // 홈 제목은 고정 (매주 검색어 점검 후 1위 키워드가 바뀔 때만 src/data/seo.json 수정)
+  title: seo.home.title,
+  description: seo.home.description,
   keywords: dynamicKeywords,
   openGraph: {
-    title: productData.title,
-    description: productData.subtitle,
+    title: seo.home.title,
+    description: seo.home.description,
     url: "https://m-maker-ai.vercel.app",
     siteName: "Money Maker AI",
     locale: "ko_KR",
@@ -50,11 +41,14 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: productData.title,
-    description: productData.subtitle,
+    title: seo.home.title,
+    description: seo.home.description,
     ...(productData.image ? { images: [productData.image] } : {}),
   },
-  alternates: { canonical: "https://m-maker-ai.vercel.app" },
+  alternates: {
+    canonical: "https://m-maker-ai.vercel.app",
+    types: { "application/rss+xml": [{ url: "https://m-maker-ai.vercel.app/rss.xml", title: "Money Maker AI 노트북 가이드·상품" }] },
+  },
   verification: {
     google: "google4038e323a8c00bca", 
     other: {
@@ -83,12 +77,6 @@ export default function RootLayout({
             })
           }}
         />
-        {faqSchema && (
-          <script
-            type="application/ld+json"
-            dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
-          />
-        )}
       </head>
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}

@@ -1,0 +1,112 @@
+{
+  "schema": "opct-tool-manifest/draft-1",
+  "name": "m-maker-ai (읽기 전용)",
+  "id": "mmaker-readonly",
+  "version": "0.2.0-draft",
+  "description": "쿠팡 파트너스 노트북 비교 사이트 m-maker-ai 의 배포 상태·사이트맵·상품 가격을 확인하고, SNS 홍보글 초안을 규칙으로 검사하는 도구 모음. seo-apply 만 src/data/seo.json 을 규칙대로 고치고, 나머지는 읽기만. 사이트·SNS 는 바꾸지 않음.",
+  "workdir": "~/startup/m-maker-ai",
+  "entry": "opct/run.sh",
+  "shell": "bash",
+  "readonly": false,
+  "network": "https://m-maker-ai.vercel.app 만 (GET)",
+  "timeout_sec": 90,
+  "output": "text/plain; charset=utf-8",
+  "tools": [
+    {
+      "name": "site-check",
+      "title": "사이트 점검",
+      "description": "홈·가이드 2개가 열리는지, 광고 표시가 구매 버튼보다 위인지, 보이는 가격 기준일, 금지 표현. 마지막 줄 SITE_STATUS: OK|FIX_NEEDED",
+      "command": [
+        "opct/run.sh",
+        "site-check"
+      ],
+      "reads": [
+        "https://m-maker-ai.vercel.app/",
+        "/guide/student-laptop-2026",
+        "/guide/macbook-vs-gram"
+      ],
+      "writes": []
+    },
+    {
+      "name": "sitemap-check",
+      "title": "사이트맵 점검",
+      "description": "robots.txt 에 사이트맵이 있는지, sitemap.xml 주소가 모두 200 으로 열리는지. 마지막 줄 SITEMAP_STATUS: OK|FIX_NEEDED",
+      "command": [
+        "opct/run.sh",
+        "sitemap-check"
+      ],
+      "reads": [
+        "https://m-maker-ai.vercel.app/robots.txt",
+        "https://m-maker-ai.vercel.app/sitemap.xml",
+        "사이트맵 속 주소"
+      ],
+      "writes": []
+    },
+    {
+      "name": "prices",
+      "title": "상품·가격 목록",
+      "description": "홍보글에 쓸 상품명·쿠팡 판매가·기준일·무게·상품 페이지 주소",
+      "command": [
+        "opct/run.sh",
+        "prices"
+      ],
+      "reads": [
+        "src/data/products.json"
+      ],
+      "writes": []
+    },
+    {
+      "name": "posts-lint",
+      "title": "홍보글 규칙 검사",
+      "description": "opct_marketing/latest.json 을 검사: 첫 줄 광고 표시, 금지 표현, 사이트 밖 링크, 가격 기준일, 본문 링크 금지·답글 링크, 쓰레드 500자·X 280자·인스타 해시태그 5개. 첫 줄 LINT: PASS|FAIL",
+      "command": [
+        "opct/run.sh",
+        "posts-lint"
+      ],
+      "reads": [
+        "opct_marketing/latest.json",
+        "src/data/products.json"
+      ],
+      "writes": []
+    },
+    {
+      "name": "seo-check",
+      "title": "홈 제목 판단 (시험)",
+      "description": "opct_marketing/seo_trends.json 점수로 홈 제목을 바꿀지 시험만. 첫 줄 SEO: KEPT|WOULD_CHANGE|SKIPPED",
+      "command": [
+        "opct/run.sh",
+        "seo-check"
+      ],
+      "reads": [
+        "opct_marketing/seo_trends.json",
+        "src/data/seo.json"
+      ],
+      "writes": []
+    },
+    {
+      "name": "seo-apply",
+      "title": "홈 제목 적용",
+      "description": "1위 키워드가 바뀌고 1.2배 이상일 때만 src/data/seo.json 수정(백업·기록). SEO_AUTO_OFF 파일이 있으면 거절. 첫 줄 SEO: KEPT|CHANGED|SKIPPED",
+      "command": [
+        "opct/run.sh",
+        "seo-apply"
+      ],
+      "reads": [
+        "opct_marketing/seo_trends.json",
+        "src/data/seo.json"
+      ],
+      "writes": [
+        "src/data/seo.json",
+        "opct_marketing/seo_history.md",
+        "opct_marketing/seo_backup/<날짜>.json"
+      ]
+    }
+  ],
+  "excluded": [
+    "SNS 게시(쓰레드·X·인스타)",
+    "git commit/push·Vercel 배포",
+    "products.json·페이지 수정",
+    "쿠팡 사이트 접속·수집(크롤링)",
+    "GitHub Actions 실행"
+  ]
+}
