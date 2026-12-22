@@ -89,6 +89,9 @@ export default async function ProductPage({ params }: Props) {
     <main className="min-h-screen p-4 md:p-12 max-w-5xl mx-auto space-y-12">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb) }} />
 
+      {/* 대가성 문구: 구매 버튼보다 먼저 보이도록 맨 위 (홈과 같은 모양) */}
+      <p className="text-center text-xs text-gray-400 border border-gray-700 rounded-lg px-4 py-2">{DISCLOSURE}</p>
+
       <nav aria-label="breadcrumb" className="pt-6 text-sm text-gray-500 flex flex-wrap items-center gap-2">
         <Link href="/" className="hover:text-white inline-flex items-center gap-1">
           <ArrowLeft size={14} aria-hidden="true" /> 홈
@@ -119,7 +122,6 @@ export default async function ProductPage({ params }: Props) {
             </div>
             <p className="text-xs text-blue-400/70">{priceDate} 기준 쿠팡 판매가 · 현재 가격은 쿠팡에서 확인하세요</p>
             <BuyButton p={p} label="쿠팡에서 가격 확인하기" />
-            <p className="text-[11px] text-gray-500 leading-tight">* {DISCLOSURE}</p>
           </div>
         </div>
       </section>
