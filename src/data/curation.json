@@ -1,27 +1,16 @@
 {
-  "theme": "쾌적한 업무와 학업을 위한 15-16인치급 노트북 및 작업 효율 데스크 액세서리 모음",
+  "theme": "애플 맥북 네오와 함께 쓰기 좋은 주변 기기 구성",
   "priceDate": "2026-12-12",
   "mainProduct": {
-    "title": "Apple 맥북 에어 15 M5 (16GB, 512GB, 실버)",
-    "originalPrice": "2,490,000",
-    "discountRate": "11%",
-    "price": "2,191,840",
-    "image": "https://thumbnail.coupangcdn.com/thumbnails/remote/640x640ex/image/retail/images/2026/03/04/2/7/e4b33330-97c3-43db-86eb-7a9e6d723543.jpg",
-    "searchKeyword": "맥북 에어 15 M5",
-    "link": "https://link.coupang.com/a/iZlkc7uJpc"
+    "title": "Apple 맥북 네오 A18 Pro (8GB, 256GB, 실버)",
+    "originalPrice": "1,190,000",
+    "discountRate": "12%",
+    "price": "1,037,630",
+    "image": "https://thumbnail.coupangcdn.com/thumbnails/remote/640x640ex/image/retail/images/2026/03/05/1/8/78114e35-ffb4-4c4c-8df7-4739e82205df.jpg",
+    "searchKeyword": "맥북 네오",
+    "link": "https://link.coupang.com/a/iZln5ZTiNg"
   },
   "recommendations": [
-    {
-      "title": "Apple 맥북 네오 A18 Pro (8GB, 256GB, 실버)",
-      "originalPrice": "1,190,000",
-      "discountRate": "12%",
-      "price": "1,037,630",
-      "image": "https://thumbnail.coupangcdn.com/thumbnails/remote/640x640ex/image/retail/images/2026/03/05/1/8/78114e35-ffb4-4c4c-8df7-4739e82205df.jpg",
-      "searchKeyword": "맥북 네오",
-      "link": "https://link.coupang.com/a/iZln5ZTiNg",
-      "slug": "macbook-neo",
-      "priceDate": "2026-12-12"
-    },
     {
       "title": "LG전자 2026 그램 AI 16 (코어 Ultra5, 16GB, 512GB, 스노우 화이트)",
       "originalPrice": "2,450,000",
@@ -42,6 +31,17 @@
       "searchKeyword": "갤럭시북5 프로 NT960XHA-K51A",
       "link": "https://link.coupang.com/a/i8ljXg28pE",
       "slug": "galaxy-book5-pro-16",
+      "priceDate": "2026-12-12"
+    },
+    {
+      "title": "레노버 2026 아이디어패드 슬림 5 14 (라이젠 AI 400, 16GB, 512GB)",
+      "originalPrice": "1,749,000",
+      "discountRate": "12%",
+      "price": "1,529,000",
+      "image": "https://thumbnail13.coupangcdn.com/thumbnails/remote/492x492ex/image/retail/images/146471306846906-f6b68a46-8ba7-4a8e-816e-d567e9654cb8.jpg",
+      "searchKeyword": "아이디어패드 슬림 5 14AGP11",
+      "link": "https://link.coupang.com/a/i8lk3XppLw",
+      "slug": "lenovo-ideapad-slim5-14",
       "priceDate": "2026-12-12"
     },
     {
@@ -100,17 +100,6 @@
       "priceDate": "2026-12-12"
     },
     {
-      "title": "레노버 2026 아이디어패드 슬림 5 14 (라이젠 AI 400, 16GB, 512GB)",
-      "originalPrice": "1,749,000",
-      "discountRate": "12%",
-      "price": "1,529,000",
-      "image": "https://thumbnail13.coupangcdn.com/thumbnails/remote/492x492ex/image/retail/images/146471306846906-f6b68a46-8ba7-4a8e-816e-d567e9654cb8.jpg",
-      "searchKeyword": "아이디어패드 슬림 5 14AGP11",
-      "link": "https://link.coupang.com/a/i8lk3XppLw",
-      "slug": "lenovo-ideapad-slim5-14",
-      "priceDate": "2026-12-12"
-    },
-    {
       "title": "Apple 맥북 프로 14 M5 (16GB, 1TB, 스페이스 블랙)",
       "originalPrice": "",
       "discountRate": "",
@@ -130,6 +119,17 @@
       "searchKeyword": "맥북 에어 13 M5",
       "link": "https://link.coupang.com/a/iZlePygiDQ",
       "slug": "macbook-air-13-m5",
+      "priceDate": "2026-12-12"
+    },
+    {
+      "title": "Apple 맥북 에어 15 M5 (16GB, 512GB, 실버)",
+      "originalPrice": "2,490,000",
+      "discountRate": "11%",
+      "price": "2,191,840",
+      "image": "https://thumbnail.coupangcdn.com/thumbnails/remote/640x640ex/image/retail/images/2026/03/04/2/7/e4b33330-97c3-43db-86eb-7a9e6d723543.jpg",
+      "searchKeyword": "맥북 에어 15 M5",
+      "link": "https://link.coupang.com/a/iZlkc7uJpc",
+      "slug": "macbook-air-15-m5",
       "priceDate": "2026-12-12"
     }
   ]
