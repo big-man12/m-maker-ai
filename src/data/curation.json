@@ -1,27 +1,16 @@
 {
-  "theme": "LG전자 2026 그램 AI 16과 함께 쓰기 좋은 주변기기 구성",
+  "theme": "작업 능률을 높여주는 노트북과 주변기기 구성",
   "priceDate": "2026-12-12",
   "mainProduct": {
-    "title": "LG전자 2026 그램 AI 16 (코어 Ultra5, 16GB, 512GB, 스노우 화이트)",
-    "originalPrice": "2,450,000",
-    "discountRate": "4%",
-    "price": "2,350,000",
-    "image": "https://t2c.coupangcdn.com/thumbnails/remote/492x492ex/image/retail/images/382934972989142-ab9bb35c-e3dd-4a54-827b-07320e95e0a1.jpg",
-    "searchKeyword": "LG 그램 16 16ZB90S-GA5PK",
-    "link": "https://link.coupang.com/a/i8liD7uXbo"
+    "title": "삼성전자 갤럭시북5 프로 16 (인텔 울트라5, 16GB, 512GB, 그레이)",
+    "originalPrice": "2,832,000",
+    "discountRate": "15%",
+    "price": "2,399,000",
+    "image": "https://t4a.coupangcdn.com/thumbnails/remote/492x492ex/image/vendor_inventory/adcd/0d14a0541c8978c95bb4e024d4121ea3c8c973d3e9651a71dc86811a6c05.jpg",
+    "searchKeyword": "갤럭시북5 프로 NT960XHA-K51A",
+    "link": "https://link.coupang.com/a/i8ljXg28pE"
   },
   "recommendations": [
-    {
-      "title": "삼성전자 갤럭시북5 프로 16 (인텔 울트라5, 16GB, 512GB, 그레이)",
-      "originalPrice": "2,832,000",
-      "discountRate": "15%",
-      "price": "2,399,000",
-      "image": "https://t4a.coupangcdn.com/thumbnails/remote/492x492ex/image/vendor_inventory/adcd/0d14a0541c8978c95bb4e024d4121ea3c8c973d3e9651a71dc86811a6c05.jpg",
-      "searchKeyword": "갤럭시북5 프로 NT960XHA-K51A",
-      "link": "https://link.coupang.com/a/i8ljXg28pE",
-      "slug": "galaxy-book5-pro-16",
-      "priceDate": "2026-12-12"
-    },
     {
       "title": "레노버 2026 아이디어패드 슬림 5 14 (라이젠 AI 400, 16GB, 512GB)",
       "originalPrice": "1,749,000",
@@ -42,6 +31,17 @@
       "searchKeyword": "맥북 프로 14 M5",
       "link": "https://link.coupang.com/a/iZlmdlTeNw",
       "slug": "macbook-pro-14-m5",
+      "priceDate": "2026-12-12"
+    },
+    {
+      "title": "Apple 맥북 에어 13 M5 (16GB, 512GB, 미드나이트)",
+      "originalPrice": "2,190,000",
+      "discountRate": "11%",
+      "price": "1,934,860",
+      "image": "https://thumbnail.coupangcdn.com/thumbnails/remote/640x640ex/image/rs_quotation_api/ifm5wvwp/d70eeb09eb534e58bd65177cd97b8a55.jpg",
+      "searchKeyword": "맥북 에어 13 M5",
+      "link": "https://link.coupang.com/a/iZlePygiDQ",
+      "slug": "macbook-air-13-m5",
       "priceDate": "2026-12-12"
     },
     {
@@ -100,17 +100,6 @@
       "priceDate": "2026-12-12"
     },
     {
-      "title": "Apple 맥북 에어 13 M5 (16GB, 512GB, 미드나이트)",
-      "originalPrice": "2,190,000",
-      "discountRate": "11%",
-      "price": "1,934,860",
-      "image": "https://thumbnail.coupangcdn.com/thumbnails/remote/640x640ex/image/rs_quotation_api/ifm5wvwp/d70eeb09eb534e58bd65177cd97b8a55.jpg",
-      "searchKeyword": "맥북 에어 13 M5",
-      "link": "https://link.coupang.com/a/iZlePygiDQ",
-      "slug": "macbook-air-13-m5",
-      "priceDate": "2026-12-12"
-    },
-    {
       "title": "Apple 맥북 에어 15 M5 (16GB, 512GB, 실버)",
       "originalPrice": "2,490,000",
       "discountRate": "11%",
@@ -130,6 +119,17 @@
       "searchKeyword": "맥북 네오",
       "link": "https://link.coupang.com/a/iZln5ZTiNg",
       "slug": "macbook-neo",
+      "priceDate": "2026-12-12"
+    },
+    {
+      "title": "LG전자 2026 그램 AI 16 (코어 Ultra5, 16GB, 512GB, 스노우 화이트)",
+      "originalPrice": "2,450,000",
+      "discountRate": "4%",
+      "price": "2,350,000",
+      "image": "https://t2c.coupangcdn.com/thumbnails/remote/492x492ex/image/retail/images/382934972989142-ab9bb35c-e3dd-4a54-827b-07320e95e0a1.jpg",
+      "searchKeyword": "LG 그램 16 16ZB90S-GA5PK",
+      "link": "https://link.coupang.com/a/i8liD7uXbo",
+      "slug": "lg-gram-ai-16",
       "priceDate": "2026-12-12"
     }
   ]
